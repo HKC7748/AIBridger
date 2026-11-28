@@ -11,9 +11,6 @@
     <None Update="bridge\Beam\Tbeam\View\TbeamEditView.xaml">
       <SubType>Designer</SubType>
     </None>
-    <None Update="bridge\BridgePierEditView.xaml">
-      <SubType>Designer</SubType>
-    </None>
     <None Update="bridge\Pier\ColumnPier\View\ColumnPierAddView.xaml">
       <SubType>Designer</SubType>
     </None>

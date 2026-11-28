@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:CadBridger.Tool.Bridge.Pier.ColumnPier.View"
              mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance local:ColumnPierAddViewModel}"
              d:DesignHeight="500" d:DesignWidth="250">
     <Window.Resources>
         <ResourceDictionary>
@@ -307,12 +308,14 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Button Content="确定"
-        Command="{Binding OkCommand}"
-        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" />
+                        Grid.Column="0"
+                        Command="{Binding OkCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" />
 
                 <Button Content="取消"
-        Command="{Binding CancelCommand}"
-        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" />
+                        Grid.Column="1"
+                        Command="{Binding CancelCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" />
             </Grid>
         </StackPanel>
     </ScrollViewer>

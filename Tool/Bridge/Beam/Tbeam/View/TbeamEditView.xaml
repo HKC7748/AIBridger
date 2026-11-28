@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:local="clr-namespace:CadBridger.Tool.Bridge.Beam.Tbeam"
-        xmlns:view="clr-namespace:CadBridger.Tool.Bridge.Beam.Tbeam.View"
+        xmlns:local="clr-namespace:CadBridger.Tool.Bridge.Beam.Tbeam.View"
         mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance local:TbeamEditViewModel}"
         d:DesignHeight="500" d:DesignWidth="150">
     <UserControl.Resources>
         <ResourceDictionary>
