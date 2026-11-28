@@ -1,0 +1,31 @@
+﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.Runtime;
+using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
+
+namespace CadBridger.Core.CommandManager
+{
+    public static class CommandManager
+    {
+        public static ICommandManagerHandler CadCommandManagerHandler { get; set; }
+
+        [CommandMethod("SHOW_VIEWS")]
+        public static void ShowViews()
+        {
+            ElementHostManager.ElementHostManager.ShowViews();
+        }
+
+        [CommandMethod("ADD_COLUMN_PIER")]
+        public static void InsertPierCommand()
+        {
+            Document document = Application.DocumentManager.CurrentDocument;
+            CadCommandManagerHandler?.AddColumnPierCommand(document);
+        }
+
+        [CommandMethod("ADD_TBEAM")]
+        public static void InsertTbeamCommand()
+        {
+            Document document = Application.DocumentManager.CurrentDocument;
+            CadCommandManagerHandler?.AddTbeamCommand(document);
+        }
+    }
+}

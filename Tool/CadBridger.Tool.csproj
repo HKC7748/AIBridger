@@ -1,0 +1,70 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>x64</Platforms>
+	<UseWindowsForms>true</UseWindowsForms>
+    <UseWpf>true</UseWpf>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\Output\</BaseOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\CadBridger.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="accoremgd">
+      <HintPath>..\..\..\..\Learning\modeling\AutoCAD\AutoCAD 2026\accoremgd.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Acdbmgd">
+      <HintPath>..\..\..\..\Learning\modeling\AutoCAD\AutoCAD 2026\acdbmgd.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Acmgd">
+      <HintPath>..\..\..\..\Learning\modeling\AutoCAD\AutoCAD 2026\acmgd.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="bridgemanager\BridgeManagerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="bridge\Beam\Tbeam\View\TbeamAddView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="bridge\Beam\Tbeam\View\TbeamEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="bridge\BridgePierEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="bridge\Pier\ColumnPier\View\ColumnPierAddView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="bridge\Pier\ColumnPier\View\ColumnPierEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="loger\LogerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="propertieseditor\NullView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="Styles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+  </ItemGroup>
+
+</Project>

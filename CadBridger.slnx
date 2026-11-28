@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Core/CadBridger.Core.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="TestTool/CadBridger.TestTool.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Tool/CadBridger.Tool.csproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>
