@@ -1,67 +1,56 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
-using Autodesk.AutoCAD.Runtime;
+﻿using Autodesk.AutoCAD.Runtime;
 using System.Reflection;
-using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
-using Exception = System.Exception;
+using Path = System.IO.Path;
 
-namespace CadBridger.TestTool
+namespace TestTool
 {
-    public class TestTool
+    public class TestTool : IExtensionApplication
     {
-        private static readonly string PluginDirectory = Path.GetDirectoryName(typeof(TestTool).Assembly.Location) ?? string.Empty;
-        private static readonly Dictionary<string, Assembly> ResolvedAssemblies = new(StringComparer.OrdinalIgnoreCase);
-        private static readonly Dictionary<string, IExtensionApplication> LoadedApplications = new(StringComparer.OrdinalIgnoreCase);
-        private static IExtensionApplication _toolApplication;
-        private static bool _initialized;
+        private readonly string _pluginPath = Path.GetDirectoryName(typeof(TestTool).Assembly.Location) ?? string.Empty;
 
-        [CommandMethod("LOAD_DLL")]
-        public static void LoadDll()
+        private readonly Dictionary<string, Assembly> _cache = new(StringComparer.OrdinalIgnoreCase);
+
+        private readonly List<string> _dependAssemblys = new List<string>() { "CadBridger.Core" };
+
+        private readonly List<string> _pluginAssemblys = new List<string>() { "CadBridger.Tool" };
+
+        [CommandMethod("LOAD_PLUDIN")]
+        public void LoadPluhin()
         {
-            Document document = Application.DocumentManager.MdiActiveDocument;
-            try
+            foreach (string assemblyName in _pluginAssemblys)
             {
-                if (!_initialized)
-                {
-                    AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
-                    ResolvedAssemblies["CadBridger.Core"] = Assembly.Load(ReadAssemblyBytes("CadBridger.Core"));
-                    _initialized = true;
-                }
-                DetachPreviousApplication();
-                ResolvedAssemblies["CadBridger.Tool"] = Assembly.Load(ReadAssemblyBytes("CadBridger.Tool"));
-                _toolApplication = (IExtensionApplication)ResolvedAssemblies["CadBridger.Tool"].CreateInstance("CadBridger.Tool.Main");
-                _toolApplication.Initialize();
-                LoadedApplications[$"{LoadedApplications.Count}"] = _toolApplication;
-            }
-            catch (Exception exception)
-            {
-                document?.Editor.WriteMessage((exception.InnerException ?? exception).Message + "\n");
+                _cache[assemblyName] = Assembly.Load(File.ReadAllBytes(Path.Combine(_pluginPath, assemblyName + ".dll")));
             }
         }
 
-        private static byte[] ReadAssemblyBytes(string assemblyName)
-        {
-            return File.ReadAllBytes(Path.Combine(PluginDirectory, assemblyName + ".dll"));
-        }
-
-        private static Assembly OnAssemblyResolve(object sender, ResolveEventArgs args)
+        private Assembly? OnAssemblyResolve(object sender, ResolveEventArgs args)
         {
             string name = new AssemblyName(args.Name).Name;
-            if (name == "CadBridger.Tool" || name == "CadBridger.TestTool") return null;
-            if (ResolvedAssemblies.TryGetValue(name, out Assembly cachedAssembly)) return cachedAssembly;
-            string path = Path.Combine(PluginDirectory, name + ".dll");
-            if (!File.Exists(path)) return null;
-            Assembly assembly = Assembly.Load(File.ReadAllBytes(path));
-            ResolvedAssemblies[name] = assembly;
-            return assembly;
+            if (_cache.TryGetValue(name, out Assembly cached))
+                return cached;
+
+            string path = Path.Combine(_pluginPath, name + ".dll");
+            if (File.Exists(path))
+            {
+                Assembly assembly = Assembly.Load(File.ReadAllBytes(path));
+                _cache[name] = assembly;
+                return assembly;
+            }
+            return null;
         }
 
-        private static void DetachPreviousApplication()
+        public void Initialize()
         {
-            foreach (KeyValuePair<string, IExtensionApplication> loadedApplication in LoadedApplications)
+            AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
+
+            foreach (string assemblyName in _dependAssemblys)
             {
-                loadedApplication.Value?.Terminate();
+                _cache[assemblyName] = Assembly.Load(File.ReadAllBytes(Path.Combine(_pluginPath, assemblyName + ".dll")));
             }
-            LoadedApplications.Clear();
+        }
+
+        public void Terminate()
+        {
         }
     }
 }
