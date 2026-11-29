@@ -23,8 +23,6 @@ namespace CadBridger.Tool
         {
             Application.Idle -= OnApplicationIdle;
             Document document = Application.DocumentManager.CurrentDocument;
-            Editor editor = document.Editor;
-            editor.WriteMessage("\nCadBridge.Core 已加载");
 
             CadCommandManagerTool.RegisterCadCommandHandler(document);
 

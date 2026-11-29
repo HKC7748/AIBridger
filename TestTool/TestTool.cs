@@ -47,6 +47,11 @@ namespace TestTool
             {
                 _cache[assemblyName] = Assembly.Load(File.ReadAllBytes(Path.Combine(_pluginPath, assemblyName + ".dll")));
             }
+
+            foreach (string assemblyName in _pluginAssemblys)
+            {
+                _cache[assemblyName] = Assembly.Load(File.ReadAllBytes(Path.Combine(_pluginPath, assemblyName + ".dll")));
+            }
         }
 
         public void Terminate()
