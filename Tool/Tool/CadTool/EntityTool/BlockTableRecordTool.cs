@@ -1,7 +1,7 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 
-namespace CadBridger.Tool.Tool.CadTool.EntityTool
+namespace AIBridger.Tool.Tool.CadTool.EntityTool
 {
     public static class BlockTableRecordTool
     {
@@ -210,7 +210,10 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
                 using (Transaction transaction = document.Database.TransactionManager.StartTransaction())
                 {
                     BlockTableRecord blockTableRecord = transaction.GetObject(blockTableRecordId, OpenMode.ForRead) as BlockTableRecord;
-                    if (blockTableRecord == null) { return null; }
+                    if (blockTableRecord == null)
+                    {
+                        return null;
+                    }
                     ObjectIdCollection blockReferenceIdCollection = blockTableRecord.GetBlockReferenceIds(true, true);
                     return blockReferenceIdCollection;
                 }

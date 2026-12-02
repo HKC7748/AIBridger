@@ -1,16 +1,16 @@
-<Window x:Class="CadBridger.Tool.Bridge.Beam.Tbeam.View.TbeamAddView"
+<Window x:Class="AIBridger.Tool.Bridge.Beam.Tbeam.View.TbeamAddView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:CadBridger.Tool.Bridge.Beam.Tbeam.View"
+        xmlns:local="clr-namespace:AIBridger.Tool.Bridge.Beam.Tbeam.View"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance local:TbeamAddViewModel}"
         d:DesignHeight="500" d:DesignWidth="150">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="pack://application:,,,/CadBridger.Tool;component/Styles.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/AIBridger.Tool;component/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
@@ -39,10 +39,6 @@
                             <TextBlock Text="名称" />
                         </Border>
                         <TextBox Text="{Binding TbeamModel.Name}" Grid.Row="1" Grid.Column="1" />
-                        <Border Grid.Row="2" Grid.Column="0">
-                            <TextBlock Text="里程" />
-                        </Border>
-                        <TextBox Text="{Binding TbeamModel.Mileage}" Grid.Row="2" Grid.Column="1" />
                     </Grid>
                     <Grid>
                         <Grid.RowDefinitions>

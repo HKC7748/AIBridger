@@ -1,14 +1,14 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
-using CadBridger.Tool.Loger;
+using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.EditorInput;
 
-namespace CadBridger.Tool.CommandManager
+namespace AIBridger.Tool.CommandManager;
+
+public static class CadCommandManagerTool
 {
-    public static class CadCommandManagerTool
+    public static void RegisterCadCommandHandler(Document document)
     {
-        public static void RegisterCadCommandHandler(Document document)
-        {
-            LogerTool.Log("[RegisterCadCommandHandler]注册CAD命令处理程序");
-            CadBridger.Core.CommandManager.CommandManager.CadCommandManagerHandler = new CadCommandManagerHandler();
-        }
+        Editor editor = document.Editor;
+        editor.WriteMessage("[RegisterCadCommandHandler]注册CAD命令处理程序\n");
+        Core.CommandManager.CommandManager.CadCommandManagerHandler = new CommandManagerHandler();
     }
 }

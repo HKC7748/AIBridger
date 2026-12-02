@@ -2,13 +2,13 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
-  <Project Path="Core/CadBridger.Core.csproj">
+  <Project Path="Core/AIBridger.Core.csproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="TestTool/CadBridger.TestTool.csproj">
+  <Project Path="TestTool/AIBridger.TestTool.csproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="Tool/CadBridger.Tool.csproj">
+  <Project Path="Tool/AIBridger.Tool.csproj">
     <Platform Project="x64" />
   </Project>
 </Solution>

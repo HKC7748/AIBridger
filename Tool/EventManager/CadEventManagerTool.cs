@@ -1,14 +1,15 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
-using CadBridger.Tool.Loger;
+using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.EditorInput;
 
-namespace CadBridger.Tool.EventManager
+namespace AIBridger.Tool.EventManager
 {
     public static class CadEventManagerTool
     {
         public static void RegisterCadEventHandler(Document document)
         {
-            LogerTool.Log("[RegisterCadEventHandler]注册CAD事件处理程序");
-            CadBridger.Core.EventManager.EventManager.CadEventManagerHandler = new CadEventManagerHandler();
+            Editor editor = document.Editor;
+            editor.WriteMessage("[RegisterCadEventHandler]注册CAD事件处理程序\n");
+            Core.EventManager.EventManager.CadEventManagerHandler = new CadEventManagerHandler();
         }
     }
 }

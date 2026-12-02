@@ -1,8 +1,7 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
-using CadBridger.Tool.Loger;
 
-namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
+namespace AIBridger.Tool.Tool.CadTool.ConfigureTool
 {
     public static class LineTypeTool
     {
@@ -12,7 +11,6 @@ namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
         /// <param name="document"></param>
         public static void InitLineType(Document document)
         {
-            LogerTool.Log("[InitLineType]初始化线型");
             AddLineType(document, "CONTINUOUS");
             AddLineType(document, "CENTER");
             AddLineType(document, "DASHED");

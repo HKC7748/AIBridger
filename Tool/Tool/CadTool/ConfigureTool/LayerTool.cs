@@ -1,10 +1,9 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.Colors;
 using Autodesk.AutoCAD.DatabaseServices;
-using CadBridger.Tool.Loger;
 using Color = Autodesk.AutoCAD.Colors.Color;
 
-namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
+namespace AIBridger.Tool.Tool.CadTool.ConfigureTool
 {
     /// <summary>
     /// 图层工具类，提供CAD图层的增删查操作
@@ -17,44 +16,11 @@ namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
         /// <param name="document"></param>
         public static void InitLayer(Document document)
         {
-            LogerTool.Log("[InitLayer]初始化图层");
-
             LayerTableRecord modelSpace3DLayer = new LayerTableRecord();
             modelSpace3DLayer.Name = "MODEL_SPACE_3D";
             modelSpace3DLayer.Color = Color.FromColorIndex(ColorMethod.ByAci, 9);
             modelSpace3DLayer.LinetypeObjectId = LineTypeTool.GetLineTypeId(document, "CONTINUOUS");
-
-            LayerTableRecord structureContinuousLayer = new LayerTableRecord();
-            structureContinuousLayer.Name = "STRUCTURE_CONTINUOUS";
-            structureContinuousLayer.Color = Color.FromColorIndex(ColorMethod.ByAci, 2);
-            structureContinuousLayer.LinetypeObjectId = LineTypeTool.GetLineTypeId(document, "CONTINUOUS");
-
-            LayerTableRecord structureDashedLayer = new LayerTableRecord();
-            structureDashedLayer.Name = "STRUCTURE_DASHED";
-            structureDashedLayer.Color = Color.FromColorIndex(ColorMethod.ByAci, 2);
-            structureDashedLayer.LinetypeObjectId = LineTypeTool.GetLineTypeId(document, "DASHED");
-
-            LayerTableRecord structureFillLayer = new LayerTableRecord();
-            structureFillLayer.Name = "STRUCTURE_FILL";
-            structureFillLayer.Color = Color.FromColorIndex(ColorMethod.ByAci, 7);
-            structureFillLayer.LinetypeObjectId = LineTypeTool.GetLineTypeId(document, "CONTINUOUS");
-
-            LayerTableRecord centerLayer = new LayerTableRecord();
-            centerLayer.Name = "CENTER";
-            centerLayer.Color = Color.FromColorIndex(ColorMethod.ByAci, 3);
-            centerLayer.LinetypeObjectId = LineTypeTool.GetLineTypeId(document, "CENTER");
-
-            LayerTableRecord dimensionLayer = new LayerTableRecord();
-            dimensionLayer.Name = "DIM";
-            dimensionLayer.Color = Color.FromColorIndex(ColorMethod.ByAci, 3);
-            dimensionLayer.LinetypeObjectId = LineTypeTool.GetLineTypeId(document, "CONTINUOUS");
-
             AddLayer(document, modelSpace3DLayer);
-            AddLayer(document, structureContinuousLayer);
-            AddLayer(document, structureDashedLayer);
-            AddLayer(document, structureFillLayer);
-            AddLayer(document, centerLayer);
-            AddLayer(document, dimensionLayer);
         }
 
         /// <summary>
@@ -134,8 +100,14 @@ namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
                 using (Transaction transaction = document.Database.TransactionManager.StartTransaction())
                 {
                     LayerTable layerTable = transaction.GetObject(database.LayerTableId, OpenMode.ForRead) as LayerTable;
-                    if (layerTable == null) { return false; }
-                    if (layerTable.Has(layer)) { return true; }
+                    if (layerTable == null)
+                    {
+                        return false;
+                    }
+                    if (layerTable.Has(layer))
+                    {
+                        return true;
+                    }
                     return false;
                 }
             }

@@ -1,18 +1,14 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
-using Autodesk.AutoCAD.EditorInput;
+using AIBridger.Tool.CommandManager;
+using AIBridger.Tool.EventManager;
+using AIBridger.Tool.PropertiesEditor;
+using AIBridger.Tool.Tool.CadTool.ConfigureTool;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.Runtime;
-using CadBridger.Core.ElementHostManager;
-using CadBridger.Tool.BridgeManager;
-using CadBridger.Tool.CommandManager;
-using CadBridger.Tool.EventManager;
-using CadBridger.Tool.Loger;
-using CadBridger.Tool.PropertiesEditor;
-using CadBridger.Tool.Tool.CadTool.ConfigureTool;
 using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
 
-namespace CadBridger.Tool
+namespace AIBridger.Tool
 {
-    public class Main : IExtensionApplication
+    public class Main: IExtensionApplication
     {
         public void Initialize()
         {
@@ -28,11 +24,7 @@ namespace CadBridger.Tool
 
             CadEventManagerTool.RegisterCadEventHandler(document);
 
-            BridgeManagerTool.InitBridgeManagerView();
-
-            PropertiesEditorTool.InitPropertiesEditView();
-
-            LogerTool.InitLogerView();
+            PropertiesEditorTool.InitPropertiesEditView(document);
 
             LineTypeTool.InitLineType(document);
 

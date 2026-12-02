@@ -1,9 +1,10 @@
-﻿using Autodesk.AutoCAD.Runtime;
+using Autodesk.AutoCAD.Runtime;
 using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
 
-namespace CadBridger.Core
+
+namespace AIBridger.Core
 {
-    public class Main : IExtensionApplication
+    public class Main: IExtensionApplication
     {
         public void Initialize()
         {
@@ -14,8 +15,6 @@ namespace CadBridger.Core
         {
             Application.Idle -= OnApplicationIdle;
             EventManager.EventManager.RegisterEvents();
-            ElementHostManager.ElementHostManager.InitLogerView();
-            ElementHostManager.ElementHostManager.InitBridgeManagerView();
             ElementHostManager.ElementHostManager.InitPropertiesEditView();
         }
 

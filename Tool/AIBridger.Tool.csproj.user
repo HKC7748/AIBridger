@@ -2,9 +2,6 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
-    <None Update="bridgemanager\BridgeManagerView.xaml">
-      <SubType>Designer</SubType>
-    </None>
     <None Update="bridge\Beam\Tbeam\View\TbeamAddView.xaml">
       <SubType>Designer</SubType>
     </None>
@@ -15,9 +12,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Update="bridge\Pier\ColumnPier\View\ColumnPierEditView.xaml">
-      <SubType>Designer</SubType>
-    </None>
-    <None Update="loger\LogerView.xaml">
       <SubType>Designer</SubType>
     </None>
     <None Update="propertieseditor\NullView.xaml">

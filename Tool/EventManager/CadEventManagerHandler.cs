@@ -1,67 +1,34 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
-using CadBridger.Core.EventManager;
-using CadBridger.Tool.BridgeManager;
-using CadBridger.Tool.Loger;
-using CadBridger.Tool.PropertiesEditor;
-using CadBridger.Tool.Tool;
-using CadBridger.Tool.Tool.CadTool.ConfigureTool;
+using AIBridger.Core.EventManager;
+using AIBridger.Tool.PropertiesEditor;
+using AIBridger.Tool.Tool;
+using AIBridger.Tool.Tool.CadTool.ConfigureTool;
+using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.EditorInput;
 
-namespace CadBridger.Tool.EventManager
+namespace AIBridger.Tool.EventManager
 {
-    public class CadEventManagerHandler : IEventManagerHandler
+    public class CadEventManagerHandler: IEventManagerHandler
     {
         public void OnSelectionUpdate(Document document)
         {
+            Editor editor = document.Editor;
             try
             {
-                LogerTool.Log("[OnSelectionUpdate]更新属性编辑器");
-                if (document == null)
-                {
-                    LogerTool.Log("[OnSelectionUpdate]文档为空，更新失败");
-                    return;
-                }
+                editor.WriteMessage("[OnSelectionUpdate]更新属性编辑器\n");
                 PropertiesEditorTool.PropertiesEditorUpdate(document);
             }
             catch (Exception exception)
             {
-                LogerTool.Log("[OnSelectionUpdate]更新失败: " + exception.GetDetail());
+                editor.WriteMessage("[OnSelectionUpdate]更新失败: " + exception.GetDetail() + "\n");
             }
         }
 
-        public void OnBridgeManagerUpdate(Document document)
+        public void OnChangeDocument(Document document)
         {
+            Editor editor = document.Editor;
             try
             {
-                LogerTool.Log("[OnBridgeManagerUpdate]更新桥梁管理器");
-                if (document == null)
-                {
-                    LogerTool.Log("[OnBridgeManagerUpdate]文档为空，更新失败");
-                    return;
-                }
-                BridgeManagerTool.BridgeManagerUpdate(document);
-            }
-            catch (Exception exception)
-            {
-                LogerTool.Log("[OnBridgeManagerUpdate]更新失败: " + exception.GetDetail());
-            }
-        }
-
-        public void OnInitConfigure(Document document)
-        {
-            try
-            {
-                LogerTool.Log("[OnInitConfigure]更新配置");
-                if (document == null)
-                {
-                    LogerTool.Log("[OnInitConfigure]文档为空，更新失败");
-                    return;
-                }
-
-                BridgeManagerTool.InitBridgeManagerView();
-
-                PropertiesEditorTool.InitPropertiesEditView();
-
-                LogerTool.InitLogerView();
+                PropertiesEditorTool.InitPropertiesEditView(document);
 
                 LineTypeTool.InitLineType(document);
 
@@ -71,7 +38,7 @@ namespace CadBridger.Tool.EventManager
             }
             catch (Exception exception)
             {
-                LogerTool.Log("[OnInitConfigure]更新失败: " + exception.GetDetail());
+                editor.WriteMessage("[OnChangeDocument]更新失败" + exception.GetDetail() + "\n");
             }
         }
     }

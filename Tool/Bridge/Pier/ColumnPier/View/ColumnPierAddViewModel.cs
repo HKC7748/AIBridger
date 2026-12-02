@@ -1,10 +1,10 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Windows;
 
-namespace CadBridger.Tool.Bridge.Pier.ColumnPier.View
+namespace AIBridger.Tool.Bridge.Pier.ColumnPier.View
 {
-    public sealed partial class ColumnPierAddViewModel : ObservableObject
+    public sealed partial class ColumnPierAddViewModel: ObservableObject
     {
         private ColumnPierModel _columnPierModel;
 

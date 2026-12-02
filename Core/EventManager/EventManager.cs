@@ -1,18 +1,20 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
 
-namespace CadBridger.Core.EventManager
+namespace AIBridger.Core.EventManager
 {
     public static class EventManager
     {
-        public static IEventManagerHandler CadEventManagerHandler { get; set; }
+        public static IEventManagerHandler? CadEventManagerHandler
+        {
+            get; set;
+        }
 
         public static void RegisterEvents()
         {
             foreach (Document document in Application.DocumentManager)
             {
                 document.ImpliedSelectionChanged += OnImpliedSelectionChanged;
-                document.CommandEnded += OnCommandEnded;
             }
 
             Application.DocumentManager.DocumentCreated += OnDocumentCreated;
@@ -29,19 +31,12 @@ namespace CadBridger.Core.EventManager
         {
             Document document = Application.DocumentManager.CurrentDocument;
             document.ImpliedSelectionChanged += OnImpliedSelectionChanged;
-            document.CommandEnded += OnCommandEnded;
         }
 
         private static void OnDocumentActivated(object sender, DocumentCollectionEventArgs e)
         {
             Document document = Application.DocumentManager.CurrentDocument;
-            CadEventManagerHandler?.OnInitConfigure(document);
-        }
-
-        private static void OnCommandEnded(object sender, CommandEventArgs e)
-        {
-            Document document = Application.DocumentManager.CurrentDocument;
-            CadEventManagerHandler?.OnBridgeManagerUpdate(document);
+            CadEventManagerHandler?.OnChangeDocument(document);
         }
     }
 }

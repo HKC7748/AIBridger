@@ -1,12 +1,15 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.Runtime;
 using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
 
-namespace CadBridger.Core.CommandManager
+namespace AIBridger.Core.CommandManager
 {
     public static class CommandManager
     {
-        public static ICommandManagerHandler CadCommandManagerHandler { get; set; }
+        public static ICommandManagerHandler? CadCommandManagerHandler
+        {
+            get; set;
+        }
 
         [CommandMethod("SHOW_VIEWS")]
         public static void ShowViews()

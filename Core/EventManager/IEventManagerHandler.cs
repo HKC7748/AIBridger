@@ -1,13 +1,11 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 
-namespace CadBridger.Core.EventManager
+namespace AIBridger.Core.EventManager
 {
     public interface IEventManagerHandler
     {
         public void OnSelectionUpdate(Document document);
 
-        public void OnBridgeManagerUpdate(Document document);
-
-        public void OnInitConfigure(Document document);
+        public void OnChangeDocument(Document document);
     }
 }

@@ -1,11 +1,11 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.ComponentModel;
 using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
 
-namespace CadBridger.Tool.Bridge.Beam.Tbeam.View
+namespace AIBridger.Tool.Bridge.Beam.Tbeam.View
 {
-    public sealed partial class TbeamEditViewModel : ObservableObject
+    public sealed partial class TbeamEditViewModel: ObservableObject
     {
         private TbeamModel _tbeamModel;
 

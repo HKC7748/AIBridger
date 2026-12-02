@@ -1,7 +1,7 @@
-﻿using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
 
-namespace CadBridger.Tool.Tool.CadTool.EntityTool
+namespace AIBridger.Tool.Tool.CadTool.EntityTool
 {
     public static class DimensionTool
     {

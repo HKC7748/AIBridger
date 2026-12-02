@@ -1,6 +1,6 @@
-﻿using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Geometry;
 
-namespace CadBridger.Tool.Tool.CadTool.GeometryTool
+namespace AIBridger.Tool.Tool.CadTool.GeometryTool
 {
     /// <summary>
     /// 曲线工具类，提供曲线相关的几何计算方法
@@ -18,29 +18,29 @@ namespace CadBridger.Tool.Tool.CadTool.GeometryTool
             switch (curve)
             {
                 case LineSegment3d line:
-                    {
-                        Vector3d tangentVector = line.EndPoint - line.StartPoint;
-                        return tangentVector.GetNormal();
-                    }
+                {
+                    Vector3d tangentVector = line.EndPoint - line.StartPoint;
+                    return tangentVector.GetNormal();
+                }
                 case CircularArc3d arc:
+                {
+                    double startAngle = arc.StartAngle;
+                    double endAngle = arc.EndAngle;
+                    double sweep = endAngle - startAngle;
+                    if (sweep < 0)
                     {
-                        double startAngle = arc.StartAngle;
-                        double endAngle = arc.EndAngle;
-                        double sweep = endAngle - startAngle;
-                        if (sweep < 0)
-                        {
-                            sweep += Math.PI * 2;
-                        }
-                        double relativeAngle = sweep * value;
-                        Vector3d directionAtStart = (arc.StartPoint - arc.Center).GetNormal();
-                        Vector3d perpendicular = arc.Normal.CrossProduct(directionAtStart);
-                        Vector3d tangentVector = directionAtStart * (-Math.Sin(relativeAngle)) + perpendicular * Math.Cos(relativeAngle);
-                        return tangentVector.GetNormal();
+                        sweep += Math.PI * 2;
                     }
+                    double relativeAngle = sweep * value;
+                    Vector3d directionAtStart = ( arc.StartPoint - arc.Center ).GetNormal();
+                    Vector3d perpendicular = arc.Normal.CrossProduct(directionAtStart);
+                    Vector3d tangentVector = directionAtStart * ( -Math.Sin(relativeAngle) ) + perpendicular * Math.Cos(relativeAngle);
+                    return tangentVector.GetNormal();
+                }
                 default:
-                    {
-                        return new Vector3d(double.NaN, double.NaN, double.NaN);
-                    }
+                {
+                    return new Vector3d(double.NaN, double.NaN, double.NaN);
+                }
             }
         }
 
@@ -65,55 +65,55 @@ namespace CadBridger.Tool.Tool.CadTool.GeometryTool
             switch (curve)
             {
                 case LineSegment3d line:
+                {
+                    Point3d startPoint3D = line.StartPoint;
+                    Point3d endPoint3D = line.EndPoint;
+                    double distanceInX = endPoint3D.X - startPoint3D.X;
+                    double distanceInY = endPoint3D.Y - startPoint3D.Y;
+                    double distanceInZ = endPoint3D.Z - startPoint3D.Z;
+                    for (int i = 1; i < numberOfDividePoints + 1; i++)
                     {
-                        Point3d startPoint3D = line.StartPoint;
-                        Point3d endPoint3D = line.EndPoint;
-                        double distanceInX = endPoint3D.X - startPoint3D.X;
-                        double distanceInY = endPoint3D.Y - startPoint3D.Y;
-                        double distanceInZ = endPoint3D.Z - startPoint3D.Z;
-                        for (int i = 1; i < numberOfDividePoints + 1; i++)
-                        {
-                            double x = startPoint3D.X + distanceInX * i / (numberOfDividePoints + 1);
-                            double y = startPoint3D.Y + distanceInY * i / (numberOfDividePoints + 1);
-                            double z = startPoint3D.Z + distanceInZ * i / (numberOfDividePoints + 1);
-                            dividePoints.Add(new Point3d(x, y, z));
-                        }
-                        if (withStartPointAndEndPoint)
-                        {
-                            dividePoints.Insert(0, startPoint3D);
-                            dividePoints.Add(endPoint3D);
-                        }
-                        return dividePoints;
+                        double x = startPoint3D.X + distanceInX * i / ( numberOfDividePoints + 1 );
+                        double y = startPoint3D.Y + distanceInY * i / ( numberOfDividePoints + 1 );
+                        double z = startPoint3D.Z + distanceInZ * i / ( numberOfDividePoints + 1 );
+                        dividePoints.Add(new Point3d(x, y, z));
                     }
+                    if (withStartPointAndEndPoint)
+                    {
+                        dividePoints.Insert(0, startPoint3D);
+                        dividePoints.Add(endPoint3D);
+                    }
+                    return dividePoints;
+                }
 
                 case CircularArc3d arc:
+                {
+                    double startAngle = arc.StartAngle;
+                    double endAngle = arc.EndAngle;
+                    double sweep = endAngle - startAngle;
+                    if (sweep < 0)
                     {
-                        double startAngle = arc.StartAngle;
-                        double endAngle = arc.EndAngle;
-                        double sweep = endAngle - startAngle;
-                        if (sweep < 0)
-                        {
-                            sweep += Math.PI * 2;
-                        }
-                        Vector3d directionAtStart = (arc.StartPoint - arc.Center).GetNormal();
-                        Vector3d perpendicular = arc.Normal.CrossProduct(directionAtStart);
-                        for (int i = 1; i < numberOfDividePoints + 1; i++)
-                        {
-                            double relativeAngle = sweep * i / (numberOfDividePoints + 1);
-                            Point3d point = arc.Center + arc.Radius * (directionAtStart * Math.Cos(relativeAngle) + perpendicular * Math.Sin(relativeAngle));
-                            dividePoints.Add(point);
-                        }
-                        if (withStartPointAndEndPoint)
-                        {
-                            dividePoints.Insert(0, arc.StartPoint);
-                            dividePoints.Add(arc.EndPoint);
-                        }
-                        return dividePoints;
+                        sweep += Math.PI * 2;
                     }
+                    Vector3d directionAtStart = ( arc.StartPoint - arc.Center ).GetNormal();
+                    Vector3d perpendicular = arc.Normal.CrossProduct(directionAtStart);
+                    for (int i = 1; i < numberOfDividePoints + 1; i++)
+                    {
+                        double relativeAngle = sweep * i / ( numberOfDividePoints + 1 );
+                        Point3d point = arc.Center + arc.Radius * ( directionAtStart * Math.Cos(relativeAngle) + perpendicular * Math.Sin(relativeAngle) );
+                        dividePoints.Add(point);
+                    }
+                    if (withStartPointAndEndPoint)
+                    {
+                        dividePoints.Insert(0, arc.StartPoint);
+                        dividePoints.Add(arc.EndPoint);
+                    }
+                    return dividePoints;
+                }
                 default:
-                    {
-                        return dividePoints;
-                    }
+                {
+                    return dividePoints;
+                }
             }
         }
 
@@ -138,47 +138,47 @@ namespace CadBridger.Tool.Tool.CadTool.GeometryTool
             switch (curve)
             {
                 case LineSegment3d line:
+                {
+                    for (int i = 0; i < numberOfDividePoints; i++)
                     {
-                        for (int i = 0; i < numberOfDividePoints; i++)
+                        double value = (double)( i + 1 ) / ( numberOfDividePoints + 1 );
+                        Vector3d tangentVector = GetTangentVector(line, value);
+                        if (tangentVector == new Vector3d(double.NaN, double.NaN, double.NaN))
                         {
-                            double value = (double)(i + 1) / (numberOfDividePoints + 1);
-                            Vector3d tangentVector = GetTangentVector(line, value);
-                            if (tangentVector == new Vector3d(double.NaN, double.NaN, double.NaN))
-                            {
-                                return divideTangentVector;
-                            }
-                            divideTangentVector.Add(tangentVector);
+                            return divideTangentVector;
                         }
-                        if (withStartPointAndEndPoint)
-                        {
-                            divideTangentVector.Insert(0, GetTangentVector(line, 0.0));
-                            divideTangentVector.Add(GetTangentVector(line, 1.0));
-                        }
-                        return divideTangentVector;
+                        divideTangentVector.Add(tangentVector);
                     }
+                    if (withStartPointAndEndPoint)
+                    {
+                        divideTangentVector.Insert(0, GetTangentVector(line, 0.0));
+                        divideTangentVector.Add(GetTangentVector(line, 1.0));
+                    }
+                    return divideTangentVector;
+                }
                 case CircularArc3d arc:
+                {
+                    for (int i = 0; i < numberOfDividePoints; i++)
                     {
-                        for (int i = 0; i < numberOfDividePoints; i++)
+                        double value = (double)( i + 1 ) / ( numberOfDividePoints + 1 );
+                        Vector3d tangentVector = GetTangentVector(arc, value);
+                        if (tangentVector == new Vector3d(double.NaN, double.NaN, double.NaN))
                         {
-                            double value = (double)(i + 1) / (numberOfDividePoints + 1);
-                            Vector3d tangentVector = GetTangentVector(arc, value);
-                            if (tangentVector == new Vector3d(double.NaN, double.NaN, double.NaN))
-                            {
-                                return divideTangentVector;
-                            }
-                            divideTangentVector.Add(tangentVector);
+                            return divideTangentVector;
                         }
-                        if (withStartPointAndEndPoint)
-                        {
-                            divideTangentVector.Insert(0, GetTangentVector(arc, 0.0));
-                            divideTangentVector.Add(GetTangentVector(arc, 1.0));
-                        }
-                        return divideTangentVector;
+                        divideTangentVector.Add(tangentVector);
                     }
+                    if (withStartPointAndEndPoint)
+                    {
+                        divideTangentVector.Insert(0, GetTangentVector(arc, 0.0));
+                        divideTangentVector.Add(GetTangentVector(arc, 1.0));
+                    }
+                    return divideTangentVector;
+                }
                 default:
-                    {
-                        return divideTangentVector;
-                    }
+                {
+                    return divideTangentVector;
+                }
             }
         }
 
@@ -195,45 +195,45 @@ namespace CadBridger.Tool.Tool.CadTool.GeometryTool
             switch (curve)
             {
                 case LineSegment3d line:
+                {
+                    List<Point3d> dividePoints = GetDividePoints(line, numberOfDividePoints);
+                    for (int i = 0; i < dividePoints.Count - 1; i++)
                     {
-                        List<Point3d> dividePoints = GetDividePoints(line, numberOfDividePoints);
-                        for (int i = 0; i < dividePoints.Count - 1; i++)
-                        {
-                            Point3d startPoint = dividePoints[i];
-                            Point3d endPoint = dividePoints[i + 1];
-                            LineSegment3d lineItem = new LineSegment3d(startPoint, endPoint);
-                            divideCurves.Add(lineItem);
-                        }
+                        Point3d startPoint = dividePoints[i];
+                        Point3d endPoint = dividePoints[i + 1];
+                        LineSegment3d lineItem = new LineSegment3d(startPoint, endPoint);
+                        divideCurves.Add(lineItem);
+                    }
 
-                        return divideCurves;
-                    }
+                    return divideCurves;
+                }
                 case CircularArc3d arc:
+                {
+                    if (numberOfDivideCurves < 1)
                     {
-                        if (numberOfDivideCurves < 1)
-                        {
-                            divideCurves.Add(arc);
-                            return divideCurves;
-                        }
-                        double startParam = arc.StartAngle;
-                        double endParam = arc.EndAngle;
-                        double sweep = endParam - startParam;
-                        if (sweep < 0)
-                        {
-                            sweep += Math.PI * 2;
-                        }
-                        for (int i = 0; i < numberOfDivideCurves; i++)
-                        {
-                            double paramStart = startParam + sweep * i / numberOfDivideCurves;
-                            double paramEnd = startParam + sweep * (i + 1) / numberOfDivideCurves;
-                            CircularArc3d arcItem = new CircularArc3d(arc.Center, arc.Normal, arc.ReferenceVector, arc.Radius, paramStart, paramEnd);
-                            divideCurves.Add(arcItem);
-                        }
+                        divideCurves.Add(arc);
                         return divideCurves;
                     }
+                    double startParam = arc.StartAngle;
+                    double endParam = arc.EndAngle;
+                    double sweep = endParam - startParam;
+                    if (sweep < 0)
+                    {
+                        sweep += Math.PI * 2;
+                    }
+                    for (int i = 0; i < numberOfDivideCurves; i++)
+                    {
+                        double paramStart = startParam + sweep * i / numberOfDivideCurves;
+                        double paramEnd = startParam + sweep * ( i + 1 ) / numberOfDivideCurves;
+                        CircularArc3d arcItem = new CircularArc3d(arc.Center, arc.Normal, arc.ReferenceVector, arc.Radius, paramStart, paramEnd);
+                        divideCurves.Add(arcItem);
+                    }
+                    return divideCurves;
+                }
                 default:
-                    {
-                        return divideCurves;
-                    }
+                {
+                    return divideCurves;
+                }
             }
         }
     }

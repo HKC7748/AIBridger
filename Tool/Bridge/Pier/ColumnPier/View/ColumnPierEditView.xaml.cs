@@ -1,8 +1,8 @@
-﻿using UserControl = System.Windows.Controls.UserControl;
+using UserControl = System.Windows.Controls.UserControl;
 
-namespace CadBridger.Tool.Bridge.Pier.ColumnPier.View
+namespace AIBridger.Tool.Bridge.Pier.ColumnPier.View
 {
-    public partial class ColumnPierEditView : UserControl
+    public partial class ColumnPierEditView: UserControl
     {
         public ColumnPierEditView(ColumnPierEditViewModel columnPierEditViewModel)
         {

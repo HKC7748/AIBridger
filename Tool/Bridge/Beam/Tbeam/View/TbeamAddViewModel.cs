@@ -1,10 +1,10 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Windows;
 
-namespace CadBridger.Tool.Bridge.Beam.Tbeam.View
+namespace AIBridger.Tool.Bridge.Beam.Tbeam.View
 {
-    public sealed partial class TbeamAddViewModel : ObservableObject
+    public sealed partial class TbeamAddViewModel: ObservableObject
     {
         private TbeamModel _tbeamModel;
 

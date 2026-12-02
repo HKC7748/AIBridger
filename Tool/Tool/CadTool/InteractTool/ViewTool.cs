@@ -1,9 +1,9 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Geometry;
 
-namespace CadBridger.Tool.Tool.CadTool.InteractTool
+namespace AIBridger.Tool.Tool.CadTool.InteractTool
 {
     public static class ViewTool
     {
@@ -13,7 +13,8 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
             bool isFirst = true;
             foreach (Entity entity in entities)
             {
-                if (entity == null) continue;
+                if (entity == null)
+                    continue;
 
                 if (isFirst)
                 {
@@ -38,10 +39,10 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
             double maxX = extents.MaxPoint.X;
             double maxY = extents.MaxPoint.Y;
 
-            double centerX = (minX + maxX) / 2;
-            double centerY = (minY + maxY) / 2;
-            double width = (maxX - minX) * 2;
-            double height = (maxY - minY) * 2;
+            double centerX = ( minX + maxX ) / 2;
+            double centerY = ( minY + maxY ) / 2;
+            double width = ( maxX - minX ) * 2;
+            double height = ( maxY - minY ) * 2;
 
             double startX = currentView.CenterPoint.X;
             double startY = currentView.CenterPoint.Y;
@@ -54,10 +55,10 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
             {
                 double t = (double)i / frames;
 
-                double x = startX + (centerX - startX) * t;
-                double y = startY + (centerY - startY) * t;
-                double w = startW + (width - startW) * t;
-                double h = startH + (height - startH) * t;
+                double x = startX + ( centerX - startX ) * t;
+                double y = startY + ( centerY - startY ) * t;
+                double w = startW + ( width - startW ) * t;
+                double h = startH + ( height - startH ) * t;
 
                 using (ViewTableRecord viewTableRecord = editor.GetCurrentView())
                 {

@@ -1,10 +1,9 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.Colors;
 using Autodesk.AutoCAD.DatabaseServices;
-using CadBridger.Tool.Loger;
 using Color = Autodesk.AutoCAD.Colors.Color;
 
-namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
+namespace AIBridger.Tool.Tool.CadTool.ConfigureTool
 {
     public static class DimStyleTool
     {
@@ -14,7 +13,6 @@ namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
         /// <param name="document"></param>
         public static void InitDimStyle(Document document)
         {
-            LogerTool.Log("[InitDimStyle]初始化标注样式");
             DimStyleTableRecord dimStyleTableRecord = new DimStyleTableRecord();
             dimStyleTableRecord.Name = "标注样式";                                                // 样式名称
             dimStyleTableRecord.Dimexe = 5;                                                     // 尺寸界线超出尺寸线长度
@@ -82,8 +80,14 @@ namespace CadBridger.Tool.Tool.CadTool.ConfigureTool
                 using (Transaction transaction = document.Database.TransactionManager.StartTransaction())
                 {
                     DimStyleTable dimStyleTable = transaction.GetObject(database.DimStyleTableId, OpenMode.ForRead) as DimStyleTable;
-                    if (dimStyleTable == null) { return false; }
-                    if (dimStyleTable.Has(dimStyleName)) { return true; }
+                    if (dimStyleTable == null)
+                    {
+                        return false;
+                    }
+                    if (dimStyleTable.Has(dimStyleName))
+                    {
+                        return true;
+                    }
                     return false;
                 }
             }

@@ -1,8 +1,8 @@
-﻿using System.Windows;
+using System.Windows;
 
-namespace CadBridger.Tool.Bridge.Pier.ColumnPier.View
+namespace AIBridger.Tool.Bridge.Pier.ColumnPier.View
 {
-    public partial class ColumnPierAddView : Window
+    public partial class ColumnPierAddView: Window
     {
         public ColumnPierAddView(ColumnPierAddViewModel columnPierAddViewModel)
         {

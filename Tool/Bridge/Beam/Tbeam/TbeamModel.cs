@@ -1,10 +1,10 @@
-﻿using Autodesk.AutoCAD.DatabaseServices;
-using CadBridger.Tool.Bridge.Base;
+using AIBridger.Tool.Bridge.Base;
+using Autodesk.AutoCAD.DatabaseServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace CadBridger.Tool.Bridge.Beam.Tbeam
+namespace AIBridger.Tool.Bridge.Beam.Tbeam
 {
-    public sealed partial class TbeamModel : BridgeComponentModel
+    public sealed partial class TbeamModel: BridgeComponentModel
     {
         [ObservableProperty] private double _beamEndGap = 15;
         [ObservableProperty] private double _spanLength = 3000;
@@ -30,7 +30,6 @@ namespace CadBridger.Tool.Bridge.Beam.Tbeam
         {
             Type = BridgeComponentType.Tbeam;
             Name = $"T梁_{DateTime.Now:mmss}";
-            Mileage = 0;
             BlockTableRecordId = ObjectId.Null;
             BlockTableRecordName = "";
         }

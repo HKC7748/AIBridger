@@ -1,7 +1,7 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 
-namespace CadBridger.Tool.Tool.CadTool.EntityTool
+namespace AIBridger.Tool.Tool.CadTool.EntityTool
 {
     /// <summary>
     /// 数据库工具类，提供CAD数据库相关的通用操作方法
@@ -34,7 +34,8 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
 
         public static void RemoveDbObjectByObjectId(Document document, ObjectId objectId)
         {
-            if (!objectId.IsValid || objectId.IsErased) return;
+            if (!objectId.IsValid || objectId.IsErased)
+                return;
             Database database = document.Database;
             using (document.LockDocument())
             {

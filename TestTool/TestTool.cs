@@ -1,21 +1,21 @@
-﻿using Autodesk.AutoCAD.Runtime;
+using Autodesk.AutoCAD.Runtime;
 using System.Reflection;
 using Path = System.IO.Path;
 
-namespace TestTool
+namespace AIBridger.TestTool
 {
-    public class TestTool : IExtensionApplication
+    public class TestTool: IExtensionApplication
     {
         private readonly string _pluginPath = Path.GetDirectoryName(typeof(TestTool).Assembly.Location) ?? string.Empty;
 
         private readonly Dictionary<string, Assembly> _cache = new(StringComparer.OrdinalIgnoreCase);
 
-        private readonly List<string> _dependAssemblys = new List<string>() { "CadBridger.Core" };
+        private readonly List<string> _dependAssemblys = new List<string>() { "AIBridger.Core" };
 
-        private readonly List<string> _pluginAssemblys = new List<string>() { "CadBridger.Tool" };
+        private readonly List<string> _pluginAssemblys = new List<string>() { "AIBridger.Tool" };
 
-        [CommandMethod("LOAD_PLUDIN")]
-        public void LoadPluhin()
+        [CommandMethod("RELOAD")]
+        public void Reload()
         {
             foreach (string assemblyName in _pluginAssemblys)
             {

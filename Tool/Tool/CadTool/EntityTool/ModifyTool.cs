@@ -1,7 +1,7 @@
-﻿using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
 
-namespace CadBridger.Tool.Tool.CadTool.EntityTool
+namespace AIBridger.Tool.Tool.CadTool.EntityTool
 {
     public static class ModifyTool
     {
@@ -15,7 +15,10 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
         /// <param name="targetVector">目标方向向量（要旋转到的方向）</param>
         public static void RotateEntityByTwoVector(Entity entity, Point3d basePoint, Vector3d axis, Vector3d baseVector, Vector3d targetVector)
         {
-            if (entity == null) { return; }
+            if (entity == null)
+            {
+                return;
+            }
             baseVector = baseVector.GetNormal();
             targetVector = targetVector.GetNormal();
             entity.TransformBy(Matrix3d.Rotation(baseVector.GetAngleTo(targetVector, axis), axis, basePoint));
@@ -30,7 +33,10 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
         /// <param name="angle">旋转角度（弧度制，正值逆时针旋转）</param>
         public static void RotateEntityByAngle(Entity entity, Point3d basePoint, Vector3d axis, double angle)
         {
-            if (entity == null) { return; }
+            if (entity == null)
+            {
+                return;
+            }
             Matrix3d rotationMatrix = Matrix3d.Rotation(angle, axis, basePoint);
             entity.TransformBy(rotationMatrix);
         }
@@ -43,7 +49,10 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
         /// <param name="targetPoint">移动目标点（移动后的终点位置）</param>
         public static void MoveByTwoPoint(Entity entity, Point3d basePoint, Point3d targetPoint)
         {
-            if (entity == null) { return; }
+            if (entity == null)
+            {
+                return;
+            }
             Vector3d vector = targetPoint - basePoint;
             entity.TransformBy(Matrix3d.Displacement(vector));
         }
@@ -55,7 +64,10 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
         /// <param name="vector">移动向量</param>
         public static void MoveByVector(Entity entity, Vector3d vector)
         {
-            if (entity == null) { return; }
+            if (entity == null)
+            {
+                return;
+            }
             entity.TransformBy(Matrix3d.Displacement(vector));
         }
 
@@ -66,7 +78,10 @@ namespace CadBridger.Tool.Tool.CadTool.EntityTool
         /// <param name="plane">镜像平面（实体关于此平面对称翻转）</param>
         public static void MirrorEntityByPlane(Entity entity, Plane plane)
         {
-            if (entity == null) { return; }
+            if (entity == null)
+            {
+                return;
+            }
             Matrix3d mirrorMatrix = Matrix3d.Mirroring(plane);
             entity.TransformBy(mirrorMatrix);
         }

@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Core\CadBridger.Core.csproj" />
+    <ProjectReference Include="..\Core\AIBridger.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,9 +32,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="bridgemanager\BridgeManagerView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </None>
     <None Update="bridge\Beam\Tbeam\View\TbeamAddView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
@@ -48,9 +45,6 @@
       <Generator>MSBuild:Compile</Generator>
     </None>
     <None Update="bridge\Pier\ColumnPier\View\ColumnPierEditView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </None>
-    <None Update="loger\LogerView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
     <None Update="propertieseditor\NullView.xaml">

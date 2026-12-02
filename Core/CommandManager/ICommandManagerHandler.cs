@@ -1,6 +1,6 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 
-namespace CadBridger.Core.CommandManager
+namespace AIBridger.Core.CommandManager
 {
     public interface ICommandManagerHandler
     {

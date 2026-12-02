@@ -1,27 +1,18 @@
 using Autodesk.AutoCAD.Windows;
 using System.Windows.Forms.Integration;
 
-namespace CadBridger.Core.ElementHostManager
+namespace AIBridger.Core.ElementHostManager
 {
     public static class ElementHostManager
     {
-        private static PaletteSet BridgeManagerPaletteSet { get; set; }
-        private static PaletteSet PropertiesEditorPaletteSet { get; set; }
-        private static PaletteSet LogerPaletteSet { get; set; }
-
-        public static ElementHost BridgeManagerElementHost { get; set; }
-        public static ElementHost PropertiesEditorElementHost { get; set; }
-
-        public static ElementHost LogerElementHost { get; set; }
-
-        public static void InitBridgeManagerView()
+        private static PaletteSet? PropertiesEditorPaletteSet
         {
-            BridgeManagerPaletteSet = new PaletteSet("项目管理器");
-            BridgeManagerPaletteSet.Visible = true;
-            BridgeManagerElementHost = new ElementHost();
-            BridgeManagerElementHost.Dock = DockStyle.Fill;
-            BridgeManagerPaletteSet.Add("项目管理器", BridgeManagerElementHost);
-            BridgeManagerPaletteSet.Dock = DockSides.Left;
+            get; set;
+        }
+
+        public static ElementHost? PropertiesEditorElementHost
+        {
+            get; set;
         }
 
         public static void InitPropertiesEditView()
@@ -34,21 +25,9 @@ namespace CadBridger.Core.ElementHostManager
             PropertiesEditorPaletteSet.Dock = DockSides.Right;
         }
 
-        public static void InitLogerView()
-        {
-            LogerPaletteSet = new PaletteSet("日志");
-            LogerPaletteSet.Visible = true;
-            LogerElementHost = new ElementHost();
-            LogerElementHost.Dock = DockStyle.Fill;
-            LogerPaletteSet.Add("日志", LogerElementHost);
-            LogerPaletteSet.Dock = DockSides.Left;
-        }
-
         public static void ShowViews()
         {
-            BridgeManagerPaletteSet.Visible = true;
             PropertiesEditorPaletteSet.Visible = true;
-            LogerPaletteSet.Visible = true;
         }
     }
 }

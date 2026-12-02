@@ -1,8 +1,8 @@
-﻿using System.Windows;
+using System.Windows;
 
-namespace CadBridger.Tool.Bridge.Beam.Tbeam.View
+namespace AIBridger.Tool.Bridge.Beam.Tbeam.View
 {
-    public partial class TbeamAddView : Window
+    public partial class TbeamAddView: Window
     {
         public TbeamAddView(TbeamAddViewModel tbeamAddViewModel)
         {

@@ -1,22 +1,21 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using AIBridger.Core.ElementHostManager;
+using AIBridger.Tool.Bridge.Base;
+using AIBridger.Tool.Bridge.Beam.Tbeam;
+using AIBridger.Tool.Bridge.Beam.Tbeam.View;
+using AIBridger.Tool.Bridge.Pier.ColumnPier;
+using AIBridger.Tool.Bridge.Pier.ColumnPier.View;
+using AIBridger.Tool.Tool.CadTool.EntityTool;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
-using CadBridger.Core.ElementHostManager;
-using CadBridger.Tool.Bridge.Base;
-using CadBridger.Tool.Bridge.Beam.Tbeam;
-using CadBridger.Tool.Bridge.Beam.Tbeam.View;
-using CadBridger.Tool.Bridge.Pier.ColumnPier;
-using CadBridger.Tool.Bridge.Pier.ColumnPier.View;
-using CadBridger.Tool.Loger;
-using CadBridger.Tool.Tool.CadTool.EntityTool;
 using System.Windows.Forms.Integration;
 using UserControl = System.Windows.Controls.UserControl;
 
-namespace CadBridger.Tool.PropertiesEditor
+namespace AIBridger.Tool.PropertiesEditor
 {
     public static class PropertiesEditorTool
     {
-        private static BridgeComponentModel GetBridgeComponent(Document document, ObjectId blockTableReferenceId)
+        private static BridgeComponentModel? GetBridgeComponent(Document document, ObjectId blockTableReferenceId)
         {
             if (blockTableReferenceId.IsNull)
             {
@@ -40,13 +39,13 @@ namespace CadBridger.Tool.PropertiesEditor
             switch (type)
             {
                 case "COLUMN_PIER":
-                    return ColumnPierTool.GetColumnPierModel(document, blockTableRecord.Id);
+                return ColumnPierTool.GetColumnPierModel(document, blockTableRecord.Id);
 
                 case "TBEAM":
-                    return TbeamTool.GetTbeamModel(document, blockTableRecord.Id);
+                return TbeamTool.GetTbeamModel(document, blockTableRecord.Id);
 
                 default:
-                    return null;
+                return null;
             }
         }
 
@@ -68,21 +67,21 @@ namespace CadBridger.Tool.PropertiesEditor
                     switch (bridgeComponentModel)
                     {
                         case ColumnPierModel pierModel:
-                            ColumnPierEditViewModel columnPierEditViewModel = new ColumnPierEditViewModel(pierModel);
-                            ColumnPierEditView columnPierEditView = new ColumnPierEditView(columnPierEditViewModel);
-                            view = columnPierEditView;
-                            break;
+                        ColumnPierEditViewModel columnPierEditViewModel = new ColumnPierEditViewModel(pierModel);
+                        ColumnPierEditView columnPierEditView = new ColumnPierEditView(columnPierEditViewModel);
+                        view = columnPierEditView;
+                        break;
 
                         case TbeamModel tbeamModel:
-                            TbeamEditViewModel tbeamEditViewModel = new TbeamEditViewModel(tbeamModel);
-                            TbeamEditView tbeamEditView = new TbeamEditView(tbeamEditViewModel);
-                            view = tbeamEditView;
-                            break;
+                        TbeamEditViewModel tbeamEditViewModel = new TbeamEditViewModel(tbeamModel);
+                        TbeamEditView tbeamEditView = new TbeamEditView(tbeamEditViewModel);
+                        view = tbeamEditView;
+                        break;
 
                         default:
-                            NullView nullView = new NullView();
-                            view = nullView;
-                            break;
+                        NullView nullView = new NullView();
+                        view = nullView;
+                        break;
                     }
                 }
                 else
@@ -93,9 +92,10 @@ namespace CadBridger.Tool.PropertiesEditor
             ElementHostManager.PropertiesEditorElementHost.Child = view;
         }
 
-        public static void InitPropertiesEditView()
+        public static void InitPropertiesEditView(Document document)
         {
-            LogerTool.Log("[InitPropertiesEditView]初始化属性编辑器视图");
+            Editor editor = document.Editor;
+            editor.WriteMessage("[InitPropertiesEditView]初始化属性编辑器\n");
             NullView nullView = new NullView();
             ElementHost elementHost = ElementHostManager.PropertiesEditorElementHost;
             elementHost.Child = nullView;

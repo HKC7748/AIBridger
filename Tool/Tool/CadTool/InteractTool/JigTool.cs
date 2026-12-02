@@ -1,20 +1,15 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Geometry;
 using Autodesk.AutoCAD.GraphicsInterface;
-using CadBridger.Tool.Bridge.Base;
-using CadBridger.Tool.Loger;
-using CadBridger.Tool.Tool.CadTool.ConfigureTool;
-using CadBridger.Tool.Tool.CadTool.EntityTool;
-using Polyline = Autodesk.AutoCAD.DatabaseServices.Polyline;
 
-namespace CadBridger.Tool.Tool.CadTool.InteractTool
+namespace AIBridger.Tool.Tool.CadTool.InteractTool
 {
     /// <summary>
     /// 拖动Jig类，用于在移动过程中实时预览实体
     /// </summary>
-    public class DrawJigInMove : DrawJig
+    public class DrawJigInMove: DrawJig
     {
         public readonly DBObjectCollection Entities;
         private readonly Point3d _basePoint;
@@ -51,7 +46,8 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
         protected override bool WorldDraw(WorldDraw draw)
         {
             WorldGeometry drawGeometry = draw.Geometry;
-            if (drawGeometry == null) return true;
+            if (drawGeometry == null)
+                return true;
 
             drawGeometry.PushModelTransform(Matrix3d.Displacement(Displacement));
             for (int i = 0; i < Entities.Count; i++)
@@ -83,9 +79,11 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
                 using (Transaction transaction = database.TransactionManager.StartTransaction())
                 {
                     BlockTable blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForRead) as BlockTable;
-                    if (blockTable == null) return;
+                    if (blockTable == null)
+                        return;
                     BlockTableRecord modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
-                    if (modelSpace == null) return;
+                    if (modelSpace == null)
+                        return;
 
                     // 先把实体临时写入模型空间，使其成为数据库驻留对象（着色视图下才能被正确渲染）
                     foreach (Entity entity in entities)
@@ -111,75 +109,6 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
                         // 取消：临时入库的实体随事务回滚自动丢弃
                         transaction.Abort();
                     }
-                }
-            }
-        }
-
-        public static void AddBridgeComponentDiagramInJigInMove(Document document, BridgeComponentDiagram bridgeComponentDiagram)
-        {
-            DBObjectCollection entities = new DBObjectCollection();
-            foreach (Polyline polyline in bridgeComponentDiagram.CenterCurves)
-            {
-                polyline.LayerId = LayerTool.GetLayerId(document, "CENTER");
-                entities.Add(polyline);
-            }
-            foreach (Polyline polyline in bridgeComponentDiagram.StructureCurves)
-            {
-                polyline.LayerId = LayerTool.GetLayerId(document, "STRUCTURE_CONTINUOUS");
-                entities.Add(polyline);
-            }
-            foreach (Polyline polyline in bridgeComponentDiagram.DashedCurves)
-            {
-                polyline.LayerId = LayerTool.GetLayerId(document, "STRUCTURE_DASHED");
-                entities.Add(polyline);
-            }
-            foreach (Polyline polyline in bridgeComponentDiagram.HatchCurves)
-            {
-                polyline.LayerId = LayerTool.GetLayerId(document, "STRUCTURE_FILL");
-                Hatch hatch = polyline.TranslateToHatch();
-                entities.Add(polyline);
-                entities.Add(hatch);
-            }
-            foreach (RotatedDimension rotatedDimension in bridgeComponentDiagram.Dimensions)
-            {
-                rotatedDimension.LayerId = LayerTool.GetLayerId(document, "DIM");
-                rotatedDimension.DimensionStyle = DimStyleTool.GetDimStyleId(document, "标注样式");
-                entities.Add(rotatedDimension);
-            }
-
-            Database database = document.Database;
-            Editor editor = document.Editor;
-            using (document.LockDocument())
-            {
-                using (Transaction transaction = document.Database.TransactionManager.StartTransaction())
-                {
-                    BlockTable blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForWrite) as BlockTable;
-                    if (blockTable == null)
-                    {
-                        LogerTool.Log("[AddTbeamCommand]块表为空, 添加失败");
-                        return;
-                    }
-                    DrawJigInMove jigInMove = new DrawJigInMove(entities, Point3d.Origin);
-                    PromptResult jigResult = editor.Drag(jigInMove);
-                    if (jigResult.Status != PromptStatus.OK)
-                    {
-                        LogerTool.Log("[AddTbeamCommand]用户取消操作, 添加失败");
-                        return;
-                    }
-                    BlockTableRecord modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
-                    if (modelSpace == null)
-                    {
-                        LogerTool.Log("[AddTbeamCommand]模型空间为空, 添加失败");
-                        return;
-                    }
-
-                    foreach (Entity entity in entities)
-                    {
-                        ModifyTool.MoveByVector(entity, new Vector3d(jigInMove.Displacement.X, jigInMove.Displacement.Y, jigInMove.Displacement.Z));
-                        modelSpace.AppendEntity(entity);
-                        transaction.AddNewlyCreatedDBObject(entity, true);
-                    }
-                    transaction.Commit();
                 }
             }
         }

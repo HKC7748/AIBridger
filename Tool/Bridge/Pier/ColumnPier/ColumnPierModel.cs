@@ -1,10 +1,10 @@
-﻿using Autodesk.AutoCAD.DatabaseServices;
-using CadBridger.Tool.Bridge.Base;
+using AIBridger.Tool.Bridge.Base;
+using Autodesk.AutoCAD.DatabaseServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace CadBridger.Tool.Bridge.Pier.ColumnPier
+namespace AIBridger.Tool.Bridge.Pier.ColumnPier
 {
-    public sealed partial class ColumnPierModel : BridgeComponentModel
+    public sealed partial class ColumnPierModel: BridgeComponentModel
     {
         // 盖梁参数
         [ObservableProperty]
@@ -119,7 +119,6 @@ namespace CadBridger.Tool.Bridge.Pier.ColumnPier
         {
             Type = BridgeComponentType.ColumnPier;
             Name = $"柱式墩_{DateTime.Now:mmss}";
-            Mileage = 0;
             BlockTableRecordId = ObjectId.Null;
             BlockTableRecordName = "";
 

@@ -1,7 +1,7 @@
-﻿using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.DatabaseServices;
 using Region = Autodesk.AutoCAD.DatabaseServices.Region;
 
-namespace CadBridger.Tool.Tool.CadTool.EntityTool
+namespace AIBridger.Tool.Tool.CadTool.EntityTool
 {
     /// <summary>
     /// 三维实体工具类，提供创建和操作三维实体的方法

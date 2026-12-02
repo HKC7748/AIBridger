@@ -1,9 +1,9 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Geometry;
 
-namespace CadBridger.Tool.Tool.CadTool.InteractTool
+namespace AIBridger.Tool.Tool.CadTool.InteractTool
 {
     /// <summary>
     /// 编辑器工具类，提供与AutoCAD命令行交互相关的静态方法
@@ -110,7 +110,10 @@ namespace CadBridger.Tool.Tool.CadTool.InteractTool
                 using (Transaction transaction = document.Database.TransactionManager.StartTransaction())
                 {
                     Curve curve = transaction.GetObject(promptEntityResult.ObjectId, OpenMode.ForRead) as Curve;
-                    if (curve == null) { return null; }
+                    if (curve == null)
+                    {
+                        return null;
+                    }
                     Curve3d curve3D = curve.GetGeCurve();
                     return curve3D;
                 }

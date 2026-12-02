@@ -1,11 +1,11 @@
-﻿using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.ApplicationServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.ComponentModel;
 using Application = Autodesk.AutoCAD.ApplicationServices.Core.Application;
 
-namespace CadBridger.Tool.Bridge.Pier.ColumnPier.View
+namespace AIBridger.Tool.Bridge.Pier.ColumnPier.View
 {
-    public sealed partial class ColumnPierEditViewModel : ObservableObject
+    public sealed partial class ColumnPierEditViewModel: ObservableObject
     {
         private ColumnPierModel _columnPierModel;
 

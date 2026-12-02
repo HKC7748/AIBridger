@@ -1,7 +1,7 @@
-﻿using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.DatabaseServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace CadBridger.Tool.Bridge.Base
+namespace AIBridger.Tool.Bridge.Base
 {
     public enum BridgeComponentType
     {
@@ -9,16 +9,13 @@ namespace CadBridger.Tool.Bridge.Base
         Tbeam = 1
     }
 
-    public abstract partial class BridgeComponentModel : ObservableObject
+    public abstract partial class BridgeComponentModel: ObservableObject
     {
         [ObservableProperty]
         private BridgeComponentType _type;
 
         [ObservableProperty]
         private string _name = "";
-
-        [ObservableProperty]
-        private double _mileage;
 
         [ObservableProperty]
         private ObjectId _blockTableRecordId;

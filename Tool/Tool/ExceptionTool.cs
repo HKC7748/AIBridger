@@ -1,7 +1,7 @@
-﻿using System.Text;
+using System.Text;
 using Exception = System.Exception;
 
-namespace CadBridger.Tool.Tool
+namespace AIBridger.Tool.Tool
 {
     public static class ExceptionTool
     {
@@ -46,9 +46,6 @@ namespace CadBridger.Tool.Tool
                     stringBuilder.AppendLine("堆栈跟踪:");
                     stringBuilder.AppendLine(current.StackTrace);
                 }
-
-                current = current.InnerException;
-                isFirst = false;
             }
 
             return stringBuilder.ToString();
