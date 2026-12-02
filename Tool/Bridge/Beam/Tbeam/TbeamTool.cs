@@ -14,138 +14,7 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
 {
     public static class TbeamTool
     {
-        private static ResultBuffer GetTbeamResultBuffer(this TbeamModel tbeamModel)
-        {
-            ResultBuffer resultBuffer = new ResultBuffer();
-            resultBuffer.Add(new TypedValue((int)DxfCode.Text, tbeamModel.Name));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.BeamEndGap));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.SpanLength));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.Height));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Int16, tbeamModel.NumberOfTbeam));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfFlange));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfFlange));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfFlangeHaunch));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfFlangeHaunch));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfWeb));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfButtonBulb));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfButtonBulb));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfButtonBulbSlope));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.DistanceOfStartOfCrossSection));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.DistanceOfEndOfCrossSection));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.SpaceOfDiaphragm));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.ThicknessOfDiaphragm));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Int16, tbeamModel.NumberOfMiddleDiaphragm));
-            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.DistanceOfEndDiaphragm));
-
-            return resultBuffer;
-        }
-
-        public static TbeamModel? GetTbeamModel(Document document, ObjectId blockTableRecordId)
-        {
-            ResultBuffer typeXrecord = BlockTableRecordTool.GetExtensionDictionaryValue(document, blockTableRecordId, "TYPE");
-            if (typeXrecord == null)
-            {
-                return null;
-            }
-            if ((string)typeXrecord.AsArray()[0].Value != "TBEAM")
-            {
-                return null;
-            }
-            ResultBuffer infoResultBuffer = BlockTableRecordTool.GetExtensionDictionaryValue(document, blockTableRecordId, "INFO");
-            if (infoResultBuffer == null)
-            {
-                return null;
-            }
-            TypedValue[] dataArray = infoResultBuffer.AsArray();
-            int index = 0;
-
-            string name = Convert.ToString(dataArray[index].Value);
-            index++;
-            double beamEndGap = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double length = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double height = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            int numberOfTbeam = Convert.ToInt32(dataArray[index].Value);
-            index++;
-            double widthOfFlange = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double heightOfFlange = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double widthOfFlangeHaunch = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double heightOfFlangeHaunch = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double widthOfWeb = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double widthOfButtonBulb = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double heightOfButtonBulb = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double heightOfButtonBulbSlope = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double distanceOfStartOfCrossSection = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double distanceOfEndOfCrossSection = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double spaceOfDiaphragm = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            double thicknessOfDiaphragm = Convert.ToDouble(dataArray[index].Value);
-            index++;
-            int numberOfMiddleDiaphragm = Convert.ToInt32(dataArray[index].Value);
-            index++;
-            double distanceOfEndDiaphragm = Convert.ToDouble(dataArray[index].Value);
-
-            TbeamModel tbeamModel = new TbeamModel
-            {
-                Type = BridgeComponentType.Tbeam,
-                Name = name,
-                BlockTableRecordId = blockTableRecordId,
-                BlockTableRecordName = BlockTableRecordTool.GetBlockTableRecordByBlockTableRecordId(document, blockTableRecordId).Name,
-
-                BeamEndGap = beamEndGap,
-                SpanLength = length,
-                Height = height,
-                NumberOfTbeam = numberOfTbeam,
-                WidthOfFlange = widthOfFlange,
-                HeightOfFlange = heightOfFlange,
-                WidthOfFlangeHaunch = widthOfFlangeHaunch,
-                HeightOfFlangeHaunch = heightOfFlangeHaunch,
-                WidthOfWeb = widthOfWeb,
-                WidthOfButtonBulb = widthOfButtonBulb,
-                HeightOfButtonBulb = heightOfButtonBulb,
-                HeightOfButtonBulbSlope = heightOfButtonBulbSlope,
-                DistanceOfStartOfCrossSection = distanceOfStartOfCrossSection,
-                DistanceOfEndOfCrossSection = distanceOfEndOfCrossSection,
-                SpaceOfDiaphragm = spaceOfDiaphragm,
-                ThicknessOfDiaphragm = thicknessOfDiaphragm,
-                NumberOfMiddleDiaphragm = numberOfMiddleDiaphragm,
-                DistanceOfEndDiaphragm = distanceOfEndDiaphragm,
-                BlockReferenceIdCollection = BlockTableRecordTool.GerBlockReferenceIdCollection(document, blockTableRecordId)
-            };
-            return tbeamModel;
-        }
-
-        public static void TbeamUpdate(this Document document, TbeamModel tbeamModel)
-        {
-            if (tbeamModel == null)
-            {
-                return;
-            }
-            if (tbeamModel.BlockTableRecordId.IsNull)
-            {
-                return;
-            }
-            Editor editor = document.Editor;
-            DBObjectCollection newEntities = tbeamModel.GetTbeamEntities();
-            BlockTableRecordTool.ChangeEntity(document, tbeamModel.BlockTableRecordId, newEntities);
-            ResultBuffer resultBuffer = tbeamModel.GetTbeamResultBuffer();
-            BlockTableRecordTool.ChangeExtensionDictionary(document, tbeamModel.BlockTableRecordId, "INFO", resultBuffer);
-            editor.Regen();
-        }
-
-        public static DBObjectCollection GetTbeamEntities(this TbeamModel tbeamModel)
+        private static DBObjectCollection GetTbeamEntities(this TbeamModel tbeamModel)
         {
             DBObjectCollection tbeamEntities = new DBObjectCollection();
             double beamEndGap = tbeamModel.BeamEndGap;
@@ -401,10 +270,162 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
             foreach (Entity entity in tbeamEntities)
             {
                 ModifyTool.RotateEntityByAngle(entity, Point3d.Origin, Vector3d.XAxis, Math.PI / 2);
+                ModifyTool.RotateEntityByAngle(entity, Point3d.Origin, Vector3d.ZAxis, Math.PI / 2);
             }
 
             return tbeamEntities;
         }
+
+        private static ResultBuffer GetTbeamResultBuffer(this TbeamModel tbeamModel)
+        {
+            ResultBuffer resultBuffer = new ResultBuffer();
+            resultBuffer.Add(new TypedValue((int)DxfCode.Text, tbeamModel.Name));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.X));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.Y));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.Z));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.Rotation));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.BeamEndGap));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.SpanLength));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.Height));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Int16, tbeamModel.NumberOfTbeam));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfFlange));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfFlange));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfFlangeHaunch));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfFlangeHaunch));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfWeb));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfButtonBulb));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfButtonBulb));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.HeightOfButtonBulbSlope));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.DistanceOfStartOfCrossSection));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.DistanceOfEndOfCrossSection));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.SpaceOfDiaphragm));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.ThicknessOfDiaphragm));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Int16, tbeamModel.NumberOfMiddleDiaphragm));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.DistanceOfEndDiaphragm));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, tbeamModel.WidthOfWetJoint));
+
+            return resultBuffer;
+        }
+
+        public static TbeamModel? GetTbeamModel(Document document, ObjectId blockTableRecordId)
+        {
+            ResultBuffer typeXrecord = BlockTableRecordTool.GetExtensionDictionaryValue(document, blockTableRecordId, "TYPE");
+            if (typeXrecord == null)
+            {
+                return null;
+            }
+            if ((string)typeXrecord.AsArray()[0].Value != "TBEAM")
+            {
+                return null;
+            }
+            ResultBuffer infoResultBuffer = BlockTableRecordTool.GetExtensionDictionaryValue(document, blockTableRecordId, "INFO");
+            if (infoResultBuffer == null)
+            {
+                return null;
+            }
+            TypedValue[] dataArray = infoResultBuffer.AsArray();
+            int index = 0;
+
+            string name = Convert.ToString(dataArray[index].Value);
+            index++;
+            double x = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double y = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double z = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double rotation = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double beamEndGap = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double length = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double height = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            int numberOfTbeam = Convert.ToInt32(dataArray[index].Value);
+            index++;
+            double widthOfFlange = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double heightOfFlange = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double widthOfFlangeHaunch = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double heightOfFlangeHaunch = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double widthOfWeb = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double widthOfButtonBulb = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double heightOfButtonBulb = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double heightOfButtonBulbSlope = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double distanceOfStartOfCrossSection = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double distanceOfEndOfCrossSection = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double spaceOfDiaphragm = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double thicknessOfDiaphragm = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            int numberOfMiddleDiaphragm = Convert.ToInt32(dataArray[index].Value);
+            index++;
+            double distanceOfEndDiaphragm = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double widthOfWetJoint = Convert.ToDouble(dataArray[index].Value);
+
+            TbeamModel tbeamModel = new TbeamModel
+            {
+                Type = BridgeComponentType.Tbeam,
+                Name = name,
+                BlockTableRecordId = blockTableRecordId,
+                X = x,
+                Y = y,
+                Z = z,
+                Rotation = rotation,
+
+                BeamEndGap = beamEndGap,
+                SpanLength = length,
+                Height = height,
+                NumberOfTbeam = numberOfTbeam,
+                WidthOfFlange = widthOfFlange,
+                HeightOfFlange = heightOfFlange,
+                WidthOfFlangeHaunch = widthOfFlangeHaunch,
+                HeightOfFlangeHaunch = heightOfFlangeHaunch,
+                WidthOfWeb = widthOfWeb,
+                WidthOfButtonBulb = widthOfButtonBulb,
+                HeightOfButtonBulb = heightOfButtonBulb,
+                HeightOfButtonBulbSlope = heightOfButtonBulbSlope,
+                DistanceOfStartOfCrossSection = distanceOfStartOfCrossSection,
+                DistanceOfEndOfCrossSection = distanceOfEndOfCrossSection,
+                SpaceOfDiaphragm = spaceOfDiaphragm,
+                ThicknessOfDiaphragm = thicknessOfDiaphragm,
+                NumberOfMiddleDiaphragm = numberOfMiddleDiaphragm,
+                DistanceOfEndDiaphragm = distanceOfEndDiaphragm,
+                WidthOfWetJoint = widthOfWetJoint
+            };
+            return tbeamModel;
+        }
+
+        public static void TbeamUpdate(this Document document, TbeamModel tbeamModel)
+        {
+            if (tbeamModel == null)
+            {
+                return;
+            }
+            if (tbeamModel.BlockTableRecordId.IsNull)
+            {
+                return;
+            }
+            Editor editor = document.Editor;
+            DBObjectCollection newEntities = tbeamModel.GetTbeamEntities();
+            BlockTableRecordTool.ChangeEntity(document, tbeamModel.BlockTableRecordId, newEntities);
+            ResultBuffer resultBuffer = tbeamModel.GetTbeamResultBuffer();
+            BlockTableRecordTool.ChangeExtensionDictionary(document, tbeamModel.BlockTableRecordId, "INFO", resultBuffer);
+            editor.Regen();
+        }
+
+        
 
         public static void AddTbeamCommand(Document document)
         {
@@ -422,29 +443,55 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
                 return;
             }
             tbeamModel = tbeamAddViewModel.TbeamModel;
-            tbeamModel.BlockTableRecordName = $"T梁_{DateTime.Now:yyyyMMddHHmmssfff}";
-            Database database = document.Database;
-            DBObjectCollection tbeamEntities = tbeamModel.GetTbeamEntities();
             Editor editor = document.Editor;
+            Database database = document.Database;
+
+            DBObjectCollection tbeamEntities = tbeamModel.GetTbeamEntities();
+
+            DrawJigInMove jigInMove = new DrawJigInMove(tbeamEntities, Point3d.Origin);
+            PromptResult moveResult = editor.Drag(jigInMove);
+            if (moveResult.Status != PromptStatus.OK)
+            {
+                return;
+            }
+
+            tbeamModel.X = jigInMove.GetPoint().X;
+            tbeamModel.Y = jigInMove.GetPoint().Y;
+            tbeamModel.Z = jigInMove.GetPoint().Z;
+
+            foreach (Entity entity in tbeamEntities)
+            {
+                ModifyTool.MoveByVector(entity, new Vector3d(tbeamModel.X, tbeamModel.Y, tbeamModel.Z));
+            }
+
+
+            DrawJigInRotate jigInRotate = new DrawJigInRotate(tbeamEntities, jigInMove.GetPoint());
+            PromptResult rotateResult = editor.Drag(jigInRotate);
+            if (rotateResult.Status != PromptStatus.OK)
+            {
+                return;
+            }
+
+            tbeamModel.Rotation = jigInRotate.GetAngle();
+
+            foreach (Entity entity in tbeamEntities)
+            {
+                ModifyTool.RotateEntityByAngle(entity, new Point3d(tbeamModel.X, tbeamModel.Y, tbeamModel.Z), Vector3d.ZAxis, tbeamModel.Rotation);
+            }
+
             using (document.LockDocument())
             {
                 using (Transaction transaction = database.TransactionManager.StartTransaction())
                 {
-                    BlockTable blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForWrite) as BlockTable;
+                    BlockTable? blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForWrite) as BlockTable;
                     if (blockTable == null)
                     {
                         return;
                     }
-                    DrawJigInMove jigInMove = new DrawJigInMove(tbeamEntities, Point3d.Origin);
-                    PromptResult jigResult = editor.Drag(jigInMove);
-                    if (jigResult.Status != PromptStatus.OK)
-                    {
-                        return;
-                    }
                     BlockTableRecord tbeamBlockTableRecord = new BlockTableRecord();
-                    tbeamBlockTableRecord.Name = tbeamModel.BlockTableRecordName;
+                    tbeamBlockTableRecord.Name = $"T梁_{DateTime.Now:yyyymmddmmssfff}";
                     tbeamBlockTableRecord.Origin = Point3d.Origin;
-                    foreach (Entity entity in jigInMove.Entities)
+                    foreach (Entity entity in tbeamEntities)
                     {
                         entity.SetLayerId(LayerTool.GetLayerId(document, "MODEL_SPACE_3D"), true);
                         tbeamBlockTableRecord.AppendEntity(entity);
@@ -452,12 +499,8 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
                     ObjectId tbeamBlockTableRecordId = blockTable.Add(tbeamBlockTableRecord);
                     BlockTableRecordTool.AddExtensionDictionary(document, tbeamBlockTableRecordId, "TYPE", new ResultBuffer(new TypedValue((int)DxfCode.Text, "TBEAM")));
                     BlockTableRecordTool.AddExtensionDictionary(document, tbeamBlockTableRecordId, "INFO", tbeamModel.GetTbeamResultBuffer());
-                    BlockTableRecord modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
-                    if (modelSpace == null)
-                    {
-                        return;
-                    }
-                    BlockReference blockReference = new BlockReference(new Point3d(jigInMove.Displacement.X, jigInMove.Displacement.Y, jigInMove.Displacement.Z), tbeamBlockTableRecordId);
+                    BlockTableRecord? modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
+                    BlockReference blockReference = new BlockReference(Point3d.Origin, tbeamBlockTableRecordId);
                     blockReference.SetLayerId(LayerTool.GetLayerId(document, "MODEL_SPACE_3D"), true);
                     modelSpace.AppendEntity(blockReference);
                     transaction.AddNewlyCreatedDBObject(tbeamBlockTableRecord, true);

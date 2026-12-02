@@ -120,7 +120,10 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             Type = BridgeComponentType.ColumnPier;
             Name = $"柱式墩_{DateTime.Now:mmss}";
             BlockTableRecordId = ObjectId.Null;
-            BlockTableRecordName = "";
+            X = 0;
+            Y = 0;
+            Z = 0;
+            Rotation = 0;
 
             LengthOfPierCap = 1000;
             WidthOfPierCap = 180;

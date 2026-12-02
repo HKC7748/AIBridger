@@ -31,7 +31,10 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
             Type = BridgeComponentType.Tbeam;
             Name = $"T梁_{DateTime.Now:mmss}";
             BlockTableRecordId = ObjectId.Null;
-            BlockTableRecordName = "";
+            X = 0;
+            Y = 0;
+            Z = 0;
+            Rotation = 0;
         }
     }
 }

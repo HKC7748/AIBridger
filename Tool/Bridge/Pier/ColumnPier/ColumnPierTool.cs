@@ -1,4 +1,5 @@
 using AIBridger.Tool.Bridge.Base;
+using AIBridger.Tool.Bridge.Beam.Tbeam;
 using AIBridger.Tool.Bridge.Pier.ColumnPier.View;
 using AIBridger.Tool.Tool.CadTool.ConfigureTool;
 using AIBridger.Tool.Tool.CadTool.EntityTool;
@@ -156,6 +157,13 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                     bridgePierEntities.Add(pileSolid);
                 }
             }
+
+            foreach (Entity entity in bridgePierEntities)
+            {
+                ModifyTool.RotateEntityByAngle(entity, Point3d.Origin, Vector3d.ZAxis, Math.PI / 2);
+            }
+
+
             return bridgePierEntities;
         }
 
@@ -163,6 +171,10 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
         {
             ResultBuffer resultBuffer = new ResultBuffer();
             resultBuffer.Add(new TypedValue((int)DxfCode.Text, columnPierModel.Name));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.X));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.Y));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.Z));
+            resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.Rotation));
             resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.LengthOfPierCap));
             resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.WidthOfPierCap));
             resultBuffer.Add(new TypedValue((int)DxfCode.Real, columnPierModel.HeightOfPierCap));
@@ -228,7 +240,14 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
 
             string name = Convert.ToString(dataArray[index].Value);
             index++;
-
+            double x = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double y = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double z = Convert.ToDouble(dataArray[index].Value);
+            index++;
+            double rotation = Convert.ToDouble(dataArray[index].Value);
+            index++;
             double lengthOfPierCap = Convert.ToDouble(dataArray[index].Value);
             index++;
             double widthOfPierCap = Convert.ToDouble(dataArray[index].Value);
@@ -303,12 +322,15 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             index++;
             double heightOfPile = Convert.ToDouble(dataArray[index].Value);
 
-            ColumnPierModel bridgeColumnPierModel = new ColumnPierModel
+            ColumnPierModel columnPierModel = new ColumnPierModel
             {
                 Type = BridgeComponentType.ColumnPier,
                 Name = name,
                 BlockTableRecordId = blockTableRecordId,
-                BlockTableRecordName = BlockTableRecordTool.GetBlockTableRecordByBlockTableRecordId(document, blockTableRecordId).Name,
+                X = x,
+                Y = y,
+                Z = z,
+                Rotation = rotation,
 
                 LengthOfPierCap = lengthOfPierCap,
                 WidthOfPierCap = widthOfPierCap,
@@ -350,9 +372,8 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                 ColumnSpaceOfPile = columnSpaceOfPile,
                 DiameterOfPile = diameterOfPile,
                 HeightOfPile = heightOfPile,
-                BlockReferenceIdCollection = BlockTableRecordTool.GerBlockReferenceIdCollection(document, blockTableRecordId)
             };
-            return bridgeColumnPierModel;
+            return columnPierModel;
         }
 
         public static void ColumnPierUpdate(Document document, ColumnPierModel columnPierModel)
@@ -384,15 +405,45 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                 Height = 500
             };
             Autodesk.AutoCAD.ApplicationServices.Core.Application.ShowModalWindow(Autodesk.AutoCAD.ApplicationServices.Core.Application.MainWindow.Handle, columnPierAddView, false);
-            if (columnPierAddViewModel.Result is false)
+            if (!columnPierAddViewModel.Result)
             {
                 return;
             }
             columnPierModel = columnPierAddViewModel.ColumnPierModel;
-            columnPierModel.BlockTableRecordName = $"柱式墩_{DateTime.Now:yyyyMMddHHmmssfff}";
             Database database = document.Database;
-            DBObjectCollection bridgePierEntities = columnPierModel.GetColumnPierEntities();
             Editor editor = document.Editor;
+            DBObjectCollection columnPierEntities = columnPierModel.GetColumnPierEntities();
+
+            DrawJigInMove jigInMove = new DrawJigInMove(columnPierEntities, Point3d.Origin);
+            PromptResult moveResult = editor.Drag(jigInMove);
+            if (moveResult.Status != PromptStatus.OK)
+            {
+                return;
+            }
+
+            columnPierModel.X = jigInMove.GetPoint().X;
+            columnPierModel.Y = jigInMove.GetPoint().Y;
+            columnPierModel.Z = jigInMove.GetPoint().Z;
+
+            foreach (Entity entity in columnPierEntities)
+            {
+                ModifyTool.MoveByVector(entity, new Vector3d(columnPierModel.X, columnPierModel.Y, columnPierModel.Z));
+            }
+
+            DrawJigInRotate jigInRotate = new DrawJigInRotate(columnPierEntities, jigInMove.GetPoint());
+            PromptResult rotateResult = editor.Drag(jigInRotate);
+            if (rotateResult.Status != PromptStatus.OK)
+            {
+                return;
+            }
+
+            columnPierModel.Rotation = jigInRotate.GetAngle();
+
+            foreach (Entity entity in columnPierEntities)
+            {
+                ModifyTool.RotateEntityByAngle(entity, new Point3d(columnPierModel.X, columnPierModel.Y, columnPierModel.Z), Vector3d.ZAxis, columnPierModel.Rotation);
+            }
+
             using (document.LockDocument())
             {
                 using (Transaction transaction = database.TransactionManager.StartTransaction())
@@ -402,16 +453,10 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                     {
                         return;
                     }
-                    DrawJigInMove jigInMove = new DrawJigInMove(bridgePierEntities, Point3d.Origin);
-                    PromptResult jigResult = editor.Drag(jigInMove);
-                    if (jigResult.Status != PromptStatus.OK)
-                    {
-                        return;
-                    }
                     BlockTableRecord columnPierBlockTableRecord = new BlockTableRecord();
-                    columnPierBlockTableRecord.Name = columnPierModel.BlockTableRecordName;
+                    columnPierBlockTableRecord.Name = $"柱式墩_{DateTime.Now:yyyymmddmmssfff}";
                     columnPierBlockTableRecord.Origin = Point3d.Origin;
-                    foreach (Entity entity in jigInMove.Entities)
+                    foreach (Entity entity in columnPierEntities)
                     {
                         entity.SetLayerId(LayerTool.GetLayerId(document, "MODEL_SPACE_3D"), true);
                         columnPierBlockTableRecord.AppendEntity(entity);
@@ -419,12 +464,12 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                     ObjectId columnPierBlockTableRecordId = blockTable.Add(columnPierBlockTableRecord);
                     BlockTableRecordTool.AddExtensionDictionary(document, columnPierBlockTableRecordId, "TYPE", new ResultBuffer(new TypedValue((int)DxfCode.Text, "COLUMN_PIER")));
                     BlockTableRecordTool.AddExtensionDictionary(document, columnPierBlockTableRecordId, "INFO", columnPierModel.GetColumnPierResultBuffer());
-                    BlockTableRecord modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
+                    BlockTableRecord? modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
                     if (modelSpace == null)
                     {
                         return;
                     }
-                    BlockReference blockReference = new BlockReference(new Point3d(jigInMove.Displacement.X, jigInMove.Displacement.Y, jigInMove.Displacement.Z), columnPierBlockTableRecordId);
+                    BlockReference blockReference = new BlockReference(Point3d.Origin, columnPierBlockTableRecordId);
                     blockReference.SetLayerId(LayerTool.GetLayerId(document, "MODEL_SPACE_3D"), true);
                     modelSpace.AppendEntity(blockReference);
                     transaction.AddNewlyCreatedDBObject(columnPierBlockTableRecord, true);

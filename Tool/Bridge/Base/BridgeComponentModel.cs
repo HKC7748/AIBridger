@@ -21,9 +21,15 @@ namespace AIBridger.Tool.Bridge.Base
         private ObjectId _blockTableRecordId;
 
         [ObservableProperty]
-        private string _blockTableRecordName = "";
+        double _x = 0;
 
         [ObservableProperty]
-        private ObjectIdCollection _blockReferenceIdCollection;
+        double _y = 0;
+
+        [ObservableProperty]
+        double _z = 0;
+
+        [ObservableProperty]
+        double _rotation = 0;
     }
 }
