@@ -34,9 +34,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Agent\config.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="bridge\Beam\Tbeam\View\TbeamAddView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>

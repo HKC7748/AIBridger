@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:AIBridger.Tool.Bridge.Pier.ColumnPier.View"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance local:ColumnPierAddViewModel}"
-             d:DesignHeight="500" d:DesignWidth="250">
+             d:DesignHeight="500" d:DesignWidth="150">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -27,6 +27,10 @@
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -39,6 +43,22 @@
                             <TextBlock Text="名称" />
                         </Border>
                         <TextBox Text="{Binding ColumnPierModel.Name}" Grid.Row="1" Grid.Column="1" />
+                        <Border Grid.Row="2" Grid.Column="0">
+                            <TextBlock Text="X坐标" />
+                        </Border>
+                        <TextBox Text="{Binding ColumnPierModel.X}" Grid.Row="2" Grid.Column="1" />
+                        <Border Grid.Row="3" Grid.Column="0">
+                            <TextBlock Text="Y坐标" />
+                        </Border>
+                        <TextBox Text="{Binding ColumnPierModel.Y}" Grid.Row="3" Grid.Column="1" />
+                        <Border Grid.Row="4" Grid.Column="0">
+                            <TextBlock Text="Z坐标" />
+                        </Border>
+                        <TextBox Text="{Binding ColumnPierModel.Z}" Grid.Row="4" Grid.Column="1" />
+                        <Border Grid.Row="5" Grid.Column="0">
+                            <TextBlock Text="方位角度" />
+                        </Border>
+                        <TextBox Text="{Binding ColumnPierModel.Rotation}" Grid.Row="5" Grid.Column="1" />
                     </Grid>
                     <Grid>
                         <Grid.RowDefinitions>

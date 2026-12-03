@@ -16,7 +16,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
     {
         private static DBObjectCollection GetColumnPierEntities(this ColumnPierModel columnPierModel)
         {
-            DBObjectCollection bridgePierEntities = new DBObjectCollection();
+            DBObjectCollection columnPierEntities = new DBObjectCollection();
 
             double lengthOfPierCap = columnPierModel.LengthOfPierCap;
             double widthOfPierCap = columnPierModel.WidthOfPierCap;
@@ -72,7 +72,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             Solid3d columnPierCapSolid = SolidTool.ExtrudeSection(columnPierCapRegion, widthOfPierCap, true);
             ModifyTool.MoveByVector(columnPierCapSolid, new Vector3d(0, -( heightOfPierCap + heightOfBearingPedestal + heightOfRubberGasket ), 0));
             ModifyTool.RotateEntityByAngle(columnPierCapSolid, Point3d.Origin, Vector3d.XAxis, Math.PI / 2);
-            bridgePierEntities.Add(columnPierCapSolid);
+            columnPierEntities.Add(columnPierCapSolid);
 
             // 抗震挡块
             Polyline rightShearKeyPolyline = new Polyline();
@@ -87,8 +87,8 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             ModifyTool.RotateEntityByAngle(rightShearKeySolid, Point3d.Origin, Vector3d.XAxis, Math.PI / 2);
             Solid3d leftShearKeySolid = rightShearKeySolid.Clone() as Solid3d;
             ModifyTool.MirrorEntityByPlane(leftShearKeySolid, new Plane(Point3d.Origin, Vector3d.XAxis));
-            bridgePierEntities.Add(leftShearKeySolid);
-            bridgePierEntities.Add(rightShearKeySolid);
+            columnPierEntities.Add(leftShearKeySolid);
+            columnPierEntities.Add(rightShearKeySolid);
 
             // 支座
             for (int i = 0; i < columnOfBearing; i++)
@@ -105,8 +105,8 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                     double y = -rowSpaceOfBearing * ( rowOfBearing - 1 ) / 2 + rowSpaceOfBearing * j;
                     ModifyTool.MoveByVector(bearingPedestalSolid, new Vector3d(x, y, 0));
                     ModifyTool.MoveByVector(rubberGasketSolid, new Vector3d(x, y, 0));
-                    bridgePierEntities.Add(bearingPedestalSolid);
-                    bridgePierEntities.Add(rubberGasketSolid);
+                    columnPierEntities.Add(bearingPedestalSolid);
+                    columnPierEntities.Add(rubberGasketSolid);
                 }
             }
 
@@ -118,7 +118,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                 ModifyTool.MoveByVector(columnPierColumnSolid, new Vector3d(0, 0, -( heightOfRubberGasket + heightOfBearingPedestal + heightOfPierCap + heightOfPierColumn / 2 )));
                 double x = -spaceOfPierColumn * ( numberOfPierColumns - 1 ) / 2 + spaceOfPierColumn * j;
                 ModifyTool.MoveByVector(columnPierColumnSolid, new Vector3d(x, 0, 0));
-                bridgePierEntities.Add(columnPierColumnSolid);
+                columnPierEntities.Add(columnPierColumnSolid);
             }
 
             // 系梁
@@ -132,7 +132,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                     double x = -spaceOfPierColumn * numberOfPierColumns / 2 + spaceOfPierColumn * i + spaceOfPierColumn;
                     double z = -( j + 1 ) * spaceOfTieBeam;
                     ModifyTool.MoveByVector(tieBeamSolid, new Vector3d(x, 0, z));
-                    bridgePierEntities.Add(tieBeamSolid);
+                    columnPierEntities.Add(tieBeamSolid);
                 }
             }
 
@@ -140,7 +140,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             Solid3d columnPierFoundationSolid = new Solid3d();
             columnPierFoundationSolid.CreateBox(lengthOfFoundation, widthOfFoundation, heightOfFoundation);
             ModifyTool.MoveByVector(columnPierFoundationSolid, new Vector3d(0, 0, -( heightOfRubberGasket + heightOfBearingPedestal + heightOfPierCap + heightOfPierColumn + heightOfFoundation / 2 )));
-            bridgePierEntities.Add(columnPierFoundationSolid);
+            columnPierEntities.Add(columnPierFoundationSolid);
 
             // 桥桩
             for (int i = 0; i < rowOfPile; i++)
@@ -153,17 +153,27 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
                     double x = -columnSpaceOfPile * ( columnOfPile - 1 ) / 2 + columnSpaceOfPile * j;
                     double y = -rowSpaceOfPile * ( rowOfPile - 1 ) / 2 + rowSpaceOfPile * i;
                     ModifyTool.MoveByVector(pileSolid, new Vector3d(x, y, 0));
-                    bridgePierEntities.Add(pileSolid);
+                    columnPierEntities.Add(pileSolid);
                 }
             }
 
-            foreach (Entity entity in bridgePierEntities)
+            foreach (Entity entity in columnPierEntities)
             {
                 ModifyTool.RotateEntityByAngle(entity, Point3d.Origin, Vector3d.ZAxis, Math.PI / 2);
             }
 
+            foreach (Entity entity in columnPierEntities)
+            {
+                ModifyTool.MoveByVector(entity, new Vector3d(columnPierModel.X, columnPierModel.Y, columnPierModel.Z));
+            }
 
-            return bridgePierEntities;
+            foreach (Entity entity in columnPierEntities)
+            {
+                ModifyTool.RotateEntityByAngle(entity, new Point3d(columnPierModel.X, columnPierModel.Y, columnPierModel.Z), Vector3d.ZAxis, columnPierModel.Rotation * Math.PI / 180.0);
+            }
+
+
+            return columnPierEntities;
         }
 
         private static ResultBuffer GetColumnPierResultBuffer(this ColumnPierModel columnPierModel)
@@ -401,7 +411,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             {
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 Width = 250,
-                Height = 500
+                Height = 600
             };
             Autodesk.AutoCAD.ApplicationServices.Core.Application.ShowModalWindow(Autodesk.AutoCAD.ApplicationServices.Core.Application.MainWindow.Handle, columnPierAddView, false);
             if (!columnPierAddViewModel.Result)
@@ -424,12 +434,7 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
             columnPierModel.Y = jigInMove.GetPoint().Y;
             columnPierModel.Z = jigInMove.GetPoint().Z;
 
-            foreach (Entity entity in columnPierEntities)
-            {
-                ModifyTool.MoveByVector(entity, new Vector3d(columnPierModel.X, columnPierModel.Y, columnPierModel.Z));
-            }
-
-            DrawJigInRotate jigInRotate = new DrawJigInRotate(columnPierEntities, jigInMove.GetPoint());
+            DrawJigInRotate jigInRotate = new DrawJigInRotate(columnPierModel.GetColumnPierEntities(), jigInMove.GetPoint());
             PromptResult rotateResult = editor.Drag(jigInRotate);
             if (rotateResult.Status != PromptStatus.OK)
             {
@@ -438,16 +443,19 @@ namespace AIBridger.Tool.Bridge.Pier.ColumnPier
 
             columnPierModel.Rotation = jigInRotate.GetAngle();
 
-            foreach (Entity entity in columnPierEntities)
-            {
-                ModifyTool.RotateEntityByAngle(entity, new Point3d(columnPierModel.X, columnPierModel.Y, columnPierModel.Z), Vector3d.ZAxis, columnPierModel.Rotation);
-            }
+            AddColumnPier(document, columnPierModel);
+        }
 
+
+        public static void AddColumnPier(Document document, ColumnPierModel columnPierModel)
+        {
+            DBObjectCollection columnPierEntities = columnPierModel.GetColumnPierEntities();
+            Database database = document.Database;
             using (document.LockDocument())
             {
                 using (Transaction transaction = database.TransactionManager.StartTransaction())
                 {
-                    BlockTable blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForWrite) as BlockTable;
+                    BlockTable? blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForWrite) as BlockTable;
                     if (blockTable == null)
                     {
                         return;

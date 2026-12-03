@@ -1,3 +1,4 @@
+using AIBridger.Tool.Agent.BeamRequest.ColumnPierRequest;
 using AIBridger.Tool.Agent.BeamRequest.TbeamRequest;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.EditorInput;
@@ -19,15 +20,10 @@ namespace AIBridger.Tool.Agent
 
         public Agent()
         {
-            string dllPath = Assembly.GetExecutingAssembly().Location;
-            string? dllDir = Path.GetDirectoryName(dllPath);
-            string configPath = Path.Combine(dllDir, "config.json");
 
-            Dictionary<string, string>? config = JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText(configPath));
-
-            string apiKey = config["apiKey"];
-            string model = config["model"];
-            string url = config["url"];
+            string apiKey = "you-api-key";
+            string model = "deepseek-flash";
+            string url = "https://api.deepseek.com";
 
             _chatClient = new ChatClient(
                 model,
@@ -37,10 +33,13 @@ namespace AIBridger.Tool.Agent
 
             _chatCompletionOptions = new()
             {
-                Tools = { TbeamRequestTool.AddTbeamRequestChatTool() }
+                Tools = 
+                { 
+                    TbeamRequestTool.AddTbeamRequestChatTool(),
+                    ColumnPierRequestTool.AddColumnPierRequestChatTool(),
+                }
             };
         }
-
 
         public async Task Chat(Document document, string message)
         {
@@ -62,7 +61,11 @@ namespace AIBridger.Tool.Agent
                     {
                         case "add_tbeam":
                         string argument = toolCall.FunctionArguments.ToString();
-                        await TbeamRequestTool.AddTbeamRequestHandler(document,argument);
+                        await TbeamRequestTool.AddTbeamRequestHandler(document, argument);
+                        break;
+                        case "add_column_pier":
+                        string argument1 = toolCall.FunctionArguments.ToString();
+                        await ColumnPierRequestTool.AddColumnPierRequestHandler(document, argument1);
                         break;
                     }
                 }

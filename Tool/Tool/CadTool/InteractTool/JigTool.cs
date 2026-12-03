@@ -116,7 +116,7 @@ namespace AIBridger.Tool.Tool.CadTool.InteractTool
 
         public double GetAngle()
         {
-            return _currentAngle;
+            return _currentAngle * 180.0 / Math.PI;
         }
     }
 }

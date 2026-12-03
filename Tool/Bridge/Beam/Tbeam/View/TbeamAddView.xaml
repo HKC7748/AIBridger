@@ -27,6 +27,9 @@
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -39,6 +42,22 @@
                             <TextBlock Text="名称" />
                         </Border>
                         <TextBox Text="{Binding TbeamModel.Name}" Grid.Row="1" Grid.Column="1" />
+                        <Border Grid.Row="2" Grid.Column="0">
+                            <TextBlock Text="X坐标" />
+                        </Border>
+                        <TextBox Text="{Binding TbeamModel.X}" Grid.Row="2" Grid.Column="1" />
+                        <Border Grid.Row="3" Grid.Column="0">
+                            <TextBlock Text="Y坐标" />
+                        </Border>
+                        <TextBox Text="{Binding TbeamModel.Y}" Grid.Row="3" Grid.Column="1" />
+                        <Border Grid.Row="4" Grid.Column="0">
+                            <TextBlock Text="Z坐标" />
+                        </Border>
+                        <TextBox Text="{Binding TbeamModel.Z}" Grid.Row="4" Grid.Column="1" />
+                        <Border Grid.Row="5" Grid.Column="0">
+                            <TextBlock Text="方位角度" />
+                        </Border>
+                        <TextBox Text="{Binding TbeamModel.Rotation}" Grid.Row="5" Grid.Column="1" />
                     </Grid>
                     <Grid>
                         <Grid.RowDefinitions>

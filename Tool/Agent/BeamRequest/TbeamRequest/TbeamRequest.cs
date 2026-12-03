@@ -2,6 +2,7 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
 {
     public class TbeamRequest
     {
+        // 基础参数
         public string Name
         {
             get; set;
@@ -22,6 +23,8 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
         {
             get; set;
         }
+
+        // 总体参数
         public double? BeamEndGap
         {
             get; set;
@@ -38,6 +41,8 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
         {
             get; set;
         }
+
+        // 翼缘参数
         public double? WidthOfFlange
         {
             get; set;
@@ -58,6 +63,8 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
         {
             get; set;
         }
+
+        // 马蹄参数
         public double? WidthOfButtonBulb
         {
             get; set;
@@ -78,6 +85,8 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
         {
             get; set;
         }
+
+        // 横隔梁参数
         public double? SpaceOfDiaphragm
         {
             get; set;
@@ -94,6 +103,7 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
         {
             get; set;
         }
+        // 湿接缝参数
         public double? WidthOfWetJoint
         {
             get; set;

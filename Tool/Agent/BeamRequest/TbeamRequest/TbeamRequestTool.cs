@@ -147,37 +147,37 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
                     X = new
                     {
                         type = "number",
-                        description = "插入点X坐标(mm)"
+                        description = "插入点X坐标(cm)。插入点为桥梁中心线起点坐标"
                     },
                     Y = new
                     {
                         type = "number",
-                        description = "插入点Y坐标(mm)"
+                        description = "插入点Y坐标(cm)。插入点为桥梁中心线起点坐标"
                     },
                     Z = new
                     {
                         type = "number",
-                        description = "插入点Z坐标(mm)"
+                        description = "插入点Z坐标(cm)。插入点为T梁底面中心点，即T梁底部高程"
                     },
                     Rotation = new
                     {
                         type = "number",
-                        description = "旋转角度(度)，默认0。不填则使用默认值"
+                        description = "方位角(度)，桥梁中心线的方向"
                     },
                     BeamEndGap = new
                     {
                         type = "number",
-                        description = "梁端缝(mm)，不填则使用默认值"
+                        description = "梁端缝(cm)，不填则使用默认值"
                     },
                     SpanLength = new
                     {
                         type = "number",
-                        description = "跨径(mm)，不填则使用默认值"
+                        description = "跨径(cm)，不填则使用默认值"
                     },
                     Height = new
                     {
                         type = "number",
-                        description = "梁高(mm)，不填则使用默认值"
+                        description = "梁高(cm)，不填则使用默认值"
                     },
                     NumberOfTbeam = new
                     {
@@ -187,62 +187,62 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
                     WidthOfFlange = new
                     {
                         type = "number",
-                        description = "翼缘宽度(mm)，不填则使用默认值"
+                        description = "翼缘宽度(cm)，不填则使用默认值"
                     },
                     HeightOfFlange = new
                     {
                         type = "number",
-                        description = "翼缘高度(mm)，不填则使用默认值"
+                        description = "翼缘高度(cm)，不填则使用默认值"
                     },
                     WidthOfFlangeHaunch = new
                     {
                         type = "number",
-                        description = "承托宽度(mm)，不填则使用默认值"
+                        description = "承托宽度(cm)，不填则使用默认值"
                     },
                     HeightOfFlangeHaunch = new
                     {
                         type = "number",
-                        description = "承托高度(mm)，不填则使用默认值"
+                        description = "承托高度(cm)，不填则使用默认值"
                     },
                     WidthOfWeb = new
                     {
                         type = "number",
-                        description = "腹板宽度(mm)，不填则使用默认值"
+                        description = "腹板宽度(cm)，不填则使用默认值"
                     },
                     WidthOfButtonBulb = new
                     {
                         type = "number",
-                        description = "马蹄宽度(mm)，不填则使用默认值"
+                        description = "马蹄宽度(cm)，不填则使用默认值"
                     },
                     HeightOfButtonBulb = new
                     {
                         type = "number",
-                        description = "马蹄高度(mm)，不填则使用默认值"
+                        description = "马蹄高度(cm)，不填则使用默认值"
                     },
                     HeightOfButtonBulbSlope = new
                     {
                         type = "number",
-                        description = "马蹄坡度高度(mm)，不填则使用默认值"
+                        description = "马蹄坡度高度(cm)，不填则使用默认值"
                     },
                     DistanceOfStartOfCrossSection = new
                     {
                         type = "number",
-                        description = "支点截面起始距离(mm)，不填则使用默认值"
+                        description = "支点截面起始距离(cm)，不填则使用默认值"
                     },
                     DistanceOfEndOfCrossSection = new
                     {
                         type = "number",
-                        description = "支点截面结束距离(mm)，不填则使用默认值"
+                        description = "支点截面结束距离(cm)，不填则使用默认值"
                     },
                     SpaceOfDiaphragm = new
                     {
                         type = "number",
-                        description = "横隔板间距(mm)，不填则使用默认值"
+                        description = "横隔板间距(cm)，不填则使用默认值"
                     },
                     ThicknessOfDiaphragm = new
                     {
                         type = "number",
-                        description = "横隔板厚度(mm)，不填则使用默认值"
+                        description = "横隔板厚度(cm)，不填则使用默认值"
                     },
                     NumberOfMiddleDiaphragm = new
                     {
@@ -252,15 +252,15 @@ namespace AIBridger.Tool.Agent.BeamRequest.TbeamRequest
                     DistanceOfEndDiaphragm = new
                     {
                         type = "number",
-                        description = "端横隔板距离(mm)，不填则使用默认值"
+                        description = "端横隔板距离(cm)，不填则使用默认值"
                     },
                     WidthOfWetJoint = new
                     {
                         type = "number",
-                        description = "湿接缝宽度(mm)，不填则使用默认值"
+                        description = "湿接缝宽度(cm)，不填则使用默认值"
                     }
                 },
-                required = new[] { "Name", "X", "Y", "Z" }
+                required = new[] { "Name", "X", "Y", "Z" , "Rotation"}
             };
 
             ChatTool tool = ChatTool.CreateFunctionTool(
