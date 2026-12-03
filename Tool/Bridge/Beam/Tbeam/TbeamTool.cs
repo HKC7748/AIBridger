@@ -425,8 +425,6 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
             editor.Regen();
         }
 
-        
-
         public static void AddTbeamCommand(Document document)
         {
             TbeamModel tbeamModel = new TbeamModel();
@@ -464,7 +462,6 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
                 ModifyTool.MoveByVector(entity, new Vector3d(tbeamModel.X, tbeamModel.Y, tbeamModel.Z));
             }
 
-
             DrawJigInRotate jigInRotate = new DrawJigInRotate(tbeamEntities, jigInMove.GetPoint());
             PromptResult rotateResult = editor.Drag(jigInRotate);
             if (rotateResult.Status != PromptStatus.OK)
@@ -478,6 +475,42 @@ namespace AIBridger.Tool.Bridge.Beam.Tbeam
             {
                 ModifyTool.RotateEntityByAngle(entity, new Point3d(tbeamModel.X, tbeamModel.Y, tbeamModel.Z), Vector3d.ZAxis, tbeamModel.Rotation);
             }
+
+            using (document.LockDocument())
+            {
+                using (Transaction transaction = database.TransactionManager.StartTransaction())
+                {
+                    BlockTable? blockTable = transaction.GetObject(database.BlockTableId, OpenMode.ForWrite) as BlockTable;
+                    if (blockTable == null)
+                    {
+                        return;
+                    }
+                    BlockTableRecord tbeamBlockTableRecord = new BlockTableRecord();
+                    tbeamBlockTableRecord.Name = $"T梁_{DateTime.Now:yyyymmddmmssfff}";
+                    tbeamBlockTableRecord.Origin = Point3d.Origin;
+                    foreach (Entity entity in tbeamEntities)
+                    {
+                        entity.SetLayerId(LayerTool.GetLayerId(document, "MODEL_SPACE_3D"), true);
+                        tbeamBlockTableRecord.AppendEntity(entity);
+                    }
+                    ObjectId tbeamBlockTableRecordId = blockTable.Add(tbeamBlockTableRecord);
+                    BlockTableRecordTool.AddExtensionDictionary(document, tbeamBlockTableRecordId, "TYPE", new ResultBuffer(new TypedValue((int)DxfCode.Text, "TBEAM")));
+                    BlockTableRecordTool.AddExtensionDictionary(document, tbeamBlockTableRecordId, "INFO", tbeamModel.GetTbeamResultBuffer());
+                    BlockTableRecord? modelSpace = transaction.GetObject(blockTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite) as BlockTableRecord;
+                    BlockReference blockReference = new BlockReference(Point3d.Origin, tbeamBlockTableRecordId);
+                    blockReference.SetLayerId(LayerTool.GetLayerId(document, "MODEL_SPACE_3D"), true);
+                    modelSpace.AppendEntity(blockReference);
+                    transaction.AddNewlyCreatedDBObject(tbeamBlockTableRecord, true);
+                    transaction.AddNewlyCreatedDBObject(blockReference, true);
+                    transaction.Commit();
+                }
+            }
+        }
+
+        public static void AddTbeam(Document document, TbeamModel tbeamModel)
+        {
+            DBObjectCollection tbeamEntities = tbeamModel.GetTbeamEntities();
+            Database database = document.Database;
 
             using (document.LockDocument())
             {

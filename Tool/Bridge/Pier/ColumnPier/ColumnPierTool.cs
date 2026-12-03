@@ -1,5 +1,4 @@
 using AIBridger.Tool.Bridge.Base;
-using AIBridger.Tool.Bridge.Beam.Tbeam;
 using AIBridger.Tool.Bridge.Pier.ColumnPier.View;
 using AIBridger.Tool.Tool.CadTool.ConfigureTool;
 using AIBridger.Tool.Tool.CadTool.EntityTool;

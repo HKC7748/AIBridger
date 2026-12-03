@@ -7,5 +7,7 @@ namespace AIBridger.Core.CommandManager
         public void AddColumnPierCommand(Document document);
 
         public void AddTbeamCommand(Document document);
+
+        public void AIChat(Document document);
     }
 }

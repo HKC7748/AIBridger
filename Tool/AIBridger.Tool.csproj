@@ -13,6 +13,8 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="14.0.1-beta2" />
+    <PackageReference Include="OpenAI" Version="2.15.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,6 +34,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Agent\config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="bridge\Beam\Tbeam\View\TbeamAddView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>

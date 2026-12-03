@@ -30,5 +30,12 @@ namespace AIBridger.Core.CommandManager
             Document document = Application.DocumentManager.CurrentDocument;
             CadCommandManagerHandler?.AddTbeamCommand(document);
         }
+
+        [CommandMethod("AI_CHAT")]
+        public static void AIChat()
+        {
+            Document document = Application.DocumentManager.CurrentDocument;
+            CadCommandManagerHandler?.AIChat(document);
+        }
     }
 }

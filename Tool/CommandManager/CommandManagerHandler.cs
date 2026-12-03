@@ -1,4 +1,5 @@
 using AIBridger.Core.CommandManager;
+using AIBridger.Tool.Agent;
 using AIBridger.Tool.Bridge.Beam.Tbeam;
 using AIBridger.Tool.Bridge.Pier.ColumnPier;
 using AIBridger.Tool.Tool;
@@ -34,6 +35,20 @@ namespace AIBridger.Tool.CommandManager
             catch (Exception exception)
             {
                 editor.WriteMessage("[AddTbeamCommand]添加失败: " + exception.GetDetail() + "\n");
+            }
+        }
+
+        public async void AIChat(Document document)
+        {
+            Editor editor = document.Editor;
+            try
+            {
+                editor.WriteMessage("[AIChat]开始AI对话\n");
+                await AgentTool.AIChatCommand(document);
+            }
+            catch (Exception exception)
+            {
+                editor.WriteMessage("[AIChat]失败: " + exception.GetDetail() + "\n");
             }
         }
     }

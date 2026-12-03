@@ -20,7 +20,7 @@ namespace AIBridger.Tool
             Application.Idle -= OnApplicationIdle;
             Document document = Application.DocumentManager.CurrentDocument;
 
-            CadCommandManagerTool.RegisterCadCommandHandler(document);
+            CommandManagerTool.RegisterCadCommandHandler(document);
 
             CadEventManagerTool.RegisterCadEventHandler(document);
 

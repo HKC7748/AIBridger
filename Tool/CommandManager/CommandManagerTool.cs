@@ -3,7 +3,7 @@ using Autodesk.AutoCAD.EditorInput;
 
 namespace AIBridger.Tool.CommandManager;
 
-public static class CadCommandManagerTool
+public static class CommandManagerTool
 {
     public static void RegisterCadCommandHandler(Document document)
     {
