@@ -28,7 +28,7 @@ namespace AIBridger.Tool.EventManager
             Editor editor = document.Editor;
             try
             {
-                PropertiesEditorTool.InitPropertiesEditView(document);
+                PropertiesEditorTool.RegisterPropertiesEditView(document);
 
                 LineTypeTool.InitLineType(document);
 

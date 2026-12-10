@@ -38,17 +38,31 @@ namespace AIBridger.Tool.CommandManager
             }
         }
 
-        public async void AIChat(Document document)
+        public void AIChat(Document document)
         {
             Editor editor = document.Editor;
             try
             {
-                editor.WriteMessage("[AIChat]开始AI对话\n");
-                await AgentTool.AIChatCommand(document);
+                editor.WriteMessage("[AIChatAsync]开始AI对话\n");
+                AgentTool.AIChatCommand(document);
             }
             catch (Exception exception)
             {
-                editor.WriteMessage("[AIChat]失败: " + exception.GetDetail() + "\n");
+                editor.WriteMessage("[AIChatAsync]失败: " + exception.GetDetail() + "\n");
+            }
+        }
+
+        public void NewAISessionCommand(Document document)
+        {
+            Editor editor = document.Editor;
+            try
+            {
+                editor.WriteMessage("[NewAISessionCommand]开始新的会话\n");
+                AgentTool.NewAISessionCommand(document);
+            }
+            catch (Exception exception)
+            {
+                editor.WriteMessage("[NewAISessionCommand]失败: " + exception.GetDetail() + "\n");
             }
         }
     }

@@ -37,5 +37,12 @@ namespace AIBridger.Core.CommandManager
             Document document = Application.DocumentManager.CurrentDocument;
             CadCommandManagerHandler?.AIChat(document);
         }
+
+        [CommandMethod("NEW_AI_SESSION")]
+        public static void NewAISession()
+        {
+            Document document = Application.DocumentManager.CurrentDocument;
+            CadCommandManagerHandler?.NewAISessionCommand(document);
+        }
     }
 }

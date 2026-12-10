@@ -1,3 +1,4 @@
+using AIBridger.Tool.Agent;
 using AIBridger.Tool.CommandManager;
 using AIBridger.Tool.EventManager;
 using AIBridger.Tool.PropertiesEditor;
@@ -24,7 +25,9 @@ namespace AIBridger.Tool
 
             CadEventManagerTool.RegisterCadEventHandler(document);
 
-            PropertiesEditorTool.InitPropertiesEditView(document);
+            PropertiesEditorTool.RegisterPropertiesEditView(document);
+
+            AgentTool.RegisterAIAgent(document);
 
             LineTypeTool.InitLineType(document);
 

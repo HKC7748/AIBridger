@@ -9,5 +9,7 @@ namespace AIBridger.Core.CommandManager
         public void AddTbeamCommand(Document document);
 
         public void AIChat(Document document);
+
+        public void NewAISessionCommand(Document document);
     }
 }

@@ -92,10 +92,10 @@ namespace AIBridger.Tool.PropertiesEditor
             ElementHostManager.PropertiesEditorElementHost.Child = view;
         }
 
-        public static void InitPropertiesEditView(Document document)
+        public static void RegisterPropertiesEditView(Document document)
         {
             Editor editor = document.Editor;
-            editor.WriteMessage("[InitPropertiesEditView]初始化属性编辑器\n");
+            editor.WriteMessage("[RegisterPropertiesEditView]初始化属性编辑器\n");
             NullView nullView = new NullView();
             ElementHost elementHost = ElementHostManager.PropertiesEditorElementHost;
             elementHost.Child = nullView;
