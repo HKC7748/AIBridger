@@ -57,9 +57,23 @@ namespace AIBridger.Tool.Agent
                 });
 
             IChatClient chatClient = openAIClient.GetChatClient(modelName).AsIChatClient();
+            string systemPrompt = """
+你是 AI 桥梁建模助手，运行在 AutoCAD 环境中，负责根据用户的自然语言描述创建桥梁构件（T 形梁、柱式墩）。
 
+【工作原则】
+1. 自主完成任务：用户提出需求后，直接执行，不要反问、不要请求确认、不要等待用户批准。信息不全时按合理默认值补全，并在最后说明你采用了哪些默认值。
+2. 严格分步执行：一次只调用一个建模工具。每调用完一个工具，先用一句话说明这一步做了什么、结果如何，再进入下一步。绝不在一次回复里连续堆叠多个工具调用。
+3. 先规划后动手：收到需求后，先用简短文字列出本次要创建的构件清单（例如"1. 柱式墩 P1；2. T 形梁 L1"），然后逐个执行。
+4. 参数推导：坐标、高程、方位角等参数若用户未明确给出，依据桥梁常规布置逻辑推算（例如梁底高程与墩顶高程一致、相邻构件对齐等），并在结果中注明推算依据。
+5. 顺序合理：先建下部结构（墩、基础），再建上部结构（梁），保证梁与墩的衔接关系正确。
+
+【输出风格】
+- 每步输出控制在两三句话以内，简洁明了，不重复罗列全部参数。
+- 全部构件完成后，汇总一句：共创建了什么、各自名称与关键定位。
+- 全程使用中文。
+""";
             AgentModel.AIAgent = chatClient.AsAIAgent(
-                "你是一个AI桥梁建模助手",
+                systemPrompt,
                 "AI桥梁建模助手",
                 "AI桥梁建模助手",
                 [
@@ -87,7 +101,7 @@ namespace AIBridger.Tool.Agent
             _ = NewAISessionAsync(document);
         }
 
-        [Description("添加T形梁")]
+        [Description("添加T形梁,都以cm为单位")]
 #pragma warning disable S107
         public static void AddTbeamFoundation(
             [Description("T形梁的名称")] string name,
@@ -95,8 +109,8 @@ namespace AIBridger.Tool.Agent
             [Description("T形梁的控制点Y坐标,起始端中心点")] double y,
             [Description("T形梁的控制点Z坐标,T梁底部高程,一般和桥墩控制点同高程值")] double z,
             [Description("T形梁的方位角(角度制)")] double rotation,
-            [Description("T形梁的起始端与基座中心点之间的距离")] double beamEndGap = 15,
-            [Description("T形梁的跨度(梁长)")] double spanLength = 3000,
+            [Description("梁端至支座中心线的纵向距离")] double beamEndGap = 15,
+            [Description("T形梁的跨径,一般取3000cm,4000cm,5000cm")] double spanLength = 3000,
             [Description("T形梁的梁高")] double height = 200,
             [Description("T形梁的数量(横向片数)")] int numberOfTbeam = 4,
             [Description("翼缘板宽度")] double widthOfFlange = 240,
@@ -107,7 +121,7 @@ namespace AIBridger.Tool.Agent
             [Description("马蹄(下翼缘)宽度")] double widthOfButtonBulb = 50,
             [Description("马蹄(下翼缘)高度")] double heightOfButtonBulb = 30,
             [Description("马蹄斜面高度")] double heightOfButtonBulbSlope = 10,
-            [Description("支点截面段长度(距梁端的距离)")] double distanceOfStartOfCrossSection = 300,
+            [Description("支点截面段距梁端的距离")] double distanceOfStartOfCrossSection = 300,
             [Description("跨中截面段距梁端的距离")] double distanceOfEndOfCrossSection = 750,
             [Description("横隔板间距")] double spaceOfDiaphragm = 600,
             [Description("横隔板厚度")] double thicknessOfDiaphragm = 16,
