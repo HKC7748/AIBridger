@@ -10,6 +10,8 @@ namespace AIBridger.Core.CommandManager
 
         public void AIChat(Document document);
 
-        public void NewAISessionCommand(Document document);
+        public void NewSessionCommand(Document document);
+
+        public void SetAPIKeyCommand(Document document);
     }
 }

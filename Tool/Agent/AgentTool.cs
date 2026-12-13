@@ -17,11 +17,16 @@ namespace AIBridger.Tool.Agent
     {
         public static async Task AIChatAsync(Document document, string message)
         {
+            Editor editor = document.Editor;
+            if (string.IsNullOrEmpty(AgentModel.ApiKey))
+            {
+                editor.WriteMessage("请先设置API Key\n");
+                return;
+            }
             if (string.IsNullOrEmpty(message))
             {
                 return;
             }
-            Editor editor = document.Editor;
             await foreach (AgentResponseUpdate? update in AgentModel.AIAgent.RunStreamingAsync(message, AgentModel.Session))
             {
                 if (!string.IsNullOrEmpty(update.Text))
@@ -45,7 +50,7 @@ namespace AIBridger.Tool.Agent
 
         public static async Task RegisterAIAgentAsync()
         {
-            string apiKey = "you-api-key";
+            string apiKey = AgentModel.ApiKey;
             string modelName = "deepseek-flash";
             string url = "https://api.deepseek.com";
 
@@ -99,6 +104,18 @@ namespace AIBridger.Tool.Agent
         public static void NewAISessionCommand(Document document)
         {
             _ = NewAISessionAsync(document);
+        }
+
+        public static void SetAPIKeyCommand(Document document)
+        {
+            string apiKey = EditorTool.GetString(document, "请输入API Key");
+            if (string.IsNullOrEmpty(apiKey))
+            {
+                return;
+            }
+            AgentModel.ApiKey = apiKey;
+            _ = RegisterAIAgentAsync();
+
         }
 
         [Description("添加T形梁,都以cm为单位")]

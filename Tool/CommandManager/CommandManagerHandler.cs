@@ -52,17 +52,30 @@ namespace AIBridger.Tool.CommandManager
             }
         }
 
-        public void NewAISessionCommand(Document document)
+        public void NewSessionCommand(Document document)
         {
             Editor editor = document.Editor;
             try
             {
-                editor.WriteMessage("[NewAISessionCommand]开始新的会话\n");
+                editor.WriteMessage("[NewSessionCommand]开始新的会话\n");
                 AgentTool.NewAISessionCommand(document);
             }
             catch (Exception exception)
             {
-                editor.WriteMessage("[NewAISessionCommand]失败: " + exception.GetDetail() + "\n");
+                editor.WriteMessage("[NewSessionCommand]失败: " + exception.GetDetail() + "\n");
+            }
+        }
+        public void SetAPIKeyCommand(Document document)
+        {
+            Editor editor = document.Editor;
+            try
+            {
+                editor.WriteMessage("[SetAPIKeyCommand]设置API密钥\n");
+                AgentTool.SetAPIKeyCommand(document);
+            }
+            catch (Exception exception)
+            {
+                editor.WriteMessage("[SetAPIKeyCommand]失败: " + exception.GetDetail() + "\n");
             }
         }
     }

@@ -5,6 +5,8 @@ namespace AIBridger.Tool.Agent
     {
         public static AIAgent? AIAgent;
 
+        public static string? ApiKey;
+
         public static AgentSession? Session;
     }
 }

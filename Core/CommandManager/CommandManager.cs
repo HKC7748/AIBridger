@@ -38,11 +38,18 @@ namespace AIBridger.Core.CommandManager
             CadCommandManagerHandler?.AIChat(document);
         }
 
-        [CommandMethod("NEW_AI_SESSION")]
-        public static void NewAISession()
+        [CommandMethod("NEW_SESSION")]
+        public static void NewSession()
         {
             Document document = Application.DocumentManager.CurrentDocument;
-            CadCommandManagerHandler?.NewAISessionCommand(document);
+            CadCommandManagerHandler?.NewSessionCommand(document);
+        }
+
+        [CommandMethod("SET_API_KEY")]
+        public static void SetAPIKey()
+        {
+            Document document = Application.DocumentManager.CurrentDocument;
+            CadCommandManagerHandler?.SetAPIKeyCommand(document);
         }
     }
 }
