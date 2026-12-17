@@ -13,17 +13,18 @@
 | 功能 | AutoCAD 命令 | 说明 |
 | --- | --- | --- |
 | AI 对话建模 | `AI_CHAT` | 输入自然语言，AI 调用建模工具创建构件 |
-| 新建 AI 会话 | `NEW_AI_SESSION` | 重置对话上下文 |
+| 新建 AI 会话 | `NEW_SESSION` | 重置对话上下文 |
+| 设置 API Key | `SET_API_KEY` | 设置 AI 服务 API Key 并重新注册 Agent |
 | 添加柱式墩 | `ADD_COLUMN_PIER` | 交互式创建柱式墩（盖梁、挡块、支座、墩柱、系梁、承台、桩基） |
 | 添加 T 形梁 | `ADD_TBEAM` | 交互式创建 T 形梁（梁体、横隔板、湿接缝） |
-| 属性编辑器 | `SHOW_VIEWS` | 显示/隐藏右侧 WPF 属性编辑面板 |
+| 属性编辑器 | `SHOW_VIEWS` | 显示右侧 WPF 属性编辑面板 |
 | 热重载 | `RELOAD` | 重新加载 `AIBridger.Tool.dll`，免重启 AutoCAD 调试 |
 
-所有构件尺寸单位均为 **cm**。
+所有构件尺寸单位均为 **cm**。`ADD_COLUMN_PIER` / `ADD_TBEAM` 会先弹出参数窗口，确认后在图中通过 Jig 拖拽定位并旋转放置。
 
 ### AI 建模
 
-`AI_CHAT` 后直接输入需求即可，例如：
+首次使用 AI 功能前，先执行 `SET_API_KEY` 输入 API Key（未设置时 `AI_CHAT` 会提示“请先设置API Key”）。之后执行 `AI_CHAT` 直接输入需求即可，例如：
 
 ```text
 创建一个柱式墩 P1，中心坐标 (0, 0)，墩顶高程 1000；
@@ -39,7 +40,7 @@ Agent 遵循「先规划、后分步执行」的原则：先列出构件清单�
 
 ### 属性编辑器
 
-选中图中构件后，右侧面板会根据块扩展字典中的 `TYPE` 字段（`COLUMN_PIER` / `TBEAM`）自动切换到对应的编辑视图，可直接修改参数并重建模型。
+选中图中构件后，右侧面板会根据块扩展字典中的 `TYPE` 字段（`COLUMN_PIER` / `TBEAM`）自动切换到对应的编辑视图，可直接修改参数并实时重建模型；未选中构件或选中非构件实体时显示“未选择构件”。
 
 ---
 
@@ -76,11 +77,12 @@ AIBridger/
 
 `Core` 只定义命令与事件的**入口和接口**（`[CommandMethod]`、`ICommandManagerHandler`、`IEventManagerHandler`），`Tool` 提供具体实现并注入。这样业务逻辑可以独立于 AutoCAD 命令层进行替换与重载。
 
-启动流程（`Main.Initialize` → `Application.Idle`）：
+启动流程（`Initialize` → `Application.Idle`）：
 
-1. 注册命令处理器、事件处理器、属性编辑器视图
-2. 注册 AI Agent
-3. 初始化线型、图层、标注样式
+1. `Core.Main`：注册文档/选择事件，初始化右侧「属性编辑器」面板（PaletteSet + ElementHost）
+2. `Tool.Main`：注册命令处理器、事件处理器、属性编辑器视图
+3. `Tool.Main`：注册 AI Agent
+4. `Tool.Main`：初始化线型、图层、标注样式；切换文档时由 `CadEventManagerHandler.OnChangeDocument` 重新注册属性编辑器视图并初始化这些样式
 
 ---
 
@@ -110,15 +112,16 @@ dotnet build AIBridger.slnx -c Debug -p:Platform=x64
 
 ## 配置
 
-AI 服务的 API Key、模型名与接口地址目前硬编码在 `Tool/Agent/AgentTool.cs` 的 `RegisterAIAgentAsync` 中：
+API Key 通过 `SET_API_KEY` 命令在 AutoCAD 中运行时输入，仅保存在内存（`AgentModel.ApiKey`）中，不写入源码；设置后会用新 Key 重新注册 Agent，重启 AutoCAD 后需重新设置。如需持久化可自行接入本地配置文件，并注意不要提交到仓库。
+
+模型名与接口地址仍定义在 `Tool/Agent/AgentTool.cs` 的 `RegisterAIAgentAsync` 中：
 
 ```csharp
-string apiKey = "..."          // API Key
 string modelName = "deepseek-flash";
 string url = "https://api.deepseek.com";
 ```
 
-系统提示词（工作原则、输出风格）也定义在同一方法内，可按需调整。**建议将 Key 移至配置文件并加入 `.gitignore`，避免提交到仓库。**
+系统提示词（工作原则、输出风格）也定义在同一方法内，可按需调整。
 
 ---
 
